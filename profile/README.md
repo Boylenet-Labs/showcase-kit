@@ -6,7 +6,7 @@
 
 ![Boylenet-Labs Ecosystem Architecture](../assets/boylenet_ecosystem_architecture.svg)
 
-> **Public Release Note:** Every live repository listed below is an independent public repository under `Boylenet-Labs/<repo>` that runs standalone with zero mandatory sibling installs. Planned ecosystem modules (`boylenet-ecosystem` and `observatory`) are explicitly marked as forthcoming and are not yet live GitHub repositories. Use the offline interactive walkthrough at [`walkthrough/ecosystem_interactive_tour.html`](../walkthrough/ecosystem_interactive_tour.html) to inspect standalone vs. integrated modes, schemas, and sanitized receipts without network access.
+> **Public Release Note:** Every live repository listed below is an independent public repository under `Boylenet-Labs/<repo>` that runs standalone with zero mandatory sibling installs. The one planned ecosystem module (`observatory`) is explicitly marked as forthcoming and is not yet a live GitHub repository. Use the offline interactive walkthrough at [`walkthrough/ecosystem_interactive_tour.html`](../walkthrough/ecosystem_interactive_tour.html) to inspect standalone vs. integrated modes, schemas, and sanitized receipts without network access.
 
 ---
 
@@ -29,6 +29,7 @@
 | `Boylenet-Labs/atlas` | `boylenet-atlas` | Topology & capability manifests | Apache-2.0 | Read-only hardware probing (`cpu_numa`, `accelerators`, `fabric_links`), `atlas.v1` validation, 5-tier SHA-256 fingerprinting (`hardware_fp`, `firmware_fp`, `software_fp`, `topology_fp`, `roofline_fp` + `cluster_topology_fp`), `atlas diff` drift detection, NFD/DRA preview export, and mandatory OPSEC sanitization. |
 | `Boylenet-Labs/grid` | `boylenet-grid` | Power-aware admission simulator | Apache-2.0 | Strictly `simulation_only` electrical-graph DAG solver (`grid_policy.schema.json`, `schema_version: "1.0.0"`). Models NEC 80% continuous branch limits (`1,440 W` / `1,920 W` / `2,880 W` at `120 V` single-phase), provenance safety multipliers (`1.00x` wall UPS to `1.30x` RAPL package), freshness/stale-storm/frozen-gauge guards, `ALLOW`/`DEFER`/`DENY` admission, and `P0`-protected deterministic shedding. |
 | `Boylenet-Labs/bench` | `boylenet-bench` | Reproducibility & stats verifier | Apache-2.0 | Zero-dependency Python 3.12+ library and CLI (`boylenet-bench/v1`). Strict receipt validation, IEC binary unit checks, paired Wilcoxon signed-rank / Mann-Whitney U, seeded bootstrap 95% CIs, Holm-Bonferroni `p_holm`, 4-state operating-region verdicts, README-vs-receipt drift checks, Replay v0.1, 13-class OPSEC gate, leaf adapters, and BMF export. |
+| `Boylenet-Labs/boylenet-ecosystem` | `boylenet-ecosystem` | Shared contracts & discovery | MIT | Pure-stdlib Python 3.11+ contract & discovery layer bundling Draft 2020-12 schemas (`boylenet.ecosystem.capability.v1`, `boylenet.ecosystem.receipt.v1`), strict RFC 8259 JSON + RFC 8785 digesting, `simulation_only` safety enforcement, `v0`/`v1` adaptation, and optional `boylenet.ecosystem.v1` discovery. |
 
 ### Empirical Systems Research Suites (Live Public Repositories)
 
@@ -49,13 +50,12 @@
 | `Boylenet-Labs/Boylenet-Labs.github.io` | Benchmark explorer & site | Apache-2.0 | Static GitHub Pages site and interactive benchmark explorer for Boylenet Labs research. |
 | `Boylenet-Labs/.github` | Organization profile & methodology | Apache-2.0 | Organization landing profile, contribution guidelines, security policy, and showcase kit. |
 
-### Forthcoming / Planned Ecosystem Modules (Not Live Today)
+### Forthcoming / Planned Ecosystem Module (Not Live Today)
 
-> **Status:** The two modules below are planned ecosystem components that are **not yet published as live repositories** under `Boylenet-Labs/`. Every live repository above runs standalone without them.
+> **Status:** The module below is a planned ecosystem component that is **not yet published as a live repository** under `Boylenet-Labs/`. Every live repository above runs standalone without it.
 
 | Planned Module | Status | Planned License | Planned Role & Key Guarantees |
 | --- | --- | --- | --- |
-| `boylenet-ecosystem` | Forthcoming / planned | MIT | Pure-stdlib Python 3.11+ contract & discovery layer bundling Draft 2020-12 schemas (`boylenet.ecosystem.capability.v1`, `boylenet.ecosystem.receipt.v1`), strict RFC 8259 JSON + RFC 8785 digesting, `simulation_only` safety enforcement, `v0`/`v1` adaptation, and optional `boylenet.ecosystem.v1` discovery. |
 | `observatory` | Forthcoming / planned | Apache-2.0 | Offline, fail-closed delayed aggregate snapshot publisher (`boylenet.observatory.public_snapshot.v1`). Strict 14-field allowlist (`additionalProperties: false`), `>= 60 s` UTC bucket delay buffer (`max_depth=1442`), coarse bucketing (`5%` power, `250 W` envelope, `0.1 Gbps` fabric), explicit `SIMULATED` vs. `DELAYED_AGGREGATE` mode, entropy/base64 OPSEC screening, and fail-closed consumer verifier. |
 
 ---
@@ -73,7 +73,7 @@ Every live repository runs locally in read-only, offline, or simulation-only mod
 | `Boylenet-Labs/turing` | Bundle checksum check | `sha256sum -c benchmarks/receipts/SHA256SUMS && pytest -v` | 53 pinned receipts, standalone OPSEC test |
 | `Boylenet-Labs/fabric` | Template verification | `make crc32c && pytest -v && ruff check --no-cache .` | Fail-closed unpopulated placeholder gate |
 | `Boylenet-Labs/multipath` | Bundle checksum check | `sha256sum -c benchmarks/receipts/SHA256SUMS && pytest -v` | Immutable negative control preserved |
-| `boylenet-ecosystem` *(forthcoming)* | `python3 -m pip install -e .` *(when published)* | `boylenet-ecosystem demo-pipeline --json` | Offline, zero runtime deps, missing peers -> `COULD_NOT_LOOK` |
+| `Boylenet-Labs/boylenet-ecosystem` | `python3 -m pip install -e .` | `boylenet-ecosystem demo-pipeline --json` | Offline, zero runtime deps, missing peers -> `COULD_NOT_LOOK` |
 | `observatory` *(forthcoming)* | `python3 -m pip install -e ".[dev]"` *(when published)* | `pytest -v && mypy --strict src tests` | Zero network calls, `>= 60 s` delay buffer enforced |
 
 ---

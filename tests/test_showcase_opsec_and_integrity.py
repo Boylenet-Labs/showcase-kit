@@ -83,6 +83,7 @@ LIVE_GITHUB_REPOS = (
     "Boylenet-Labs/atlas",
     "Boylenet-Labs/grid",
     "Boylenet-Labs/bench",
+    "Boylenet-Labs/boylenet-ecosystem",
     "Boylenet-Labs/triad",
     "Boylenet-Labs/turing",
     "Boylenet-Labs/fabric",
@@ -98,7 +99,6 @@ FORBIDDEN_NONEXISTENT_REPOS = (
     "Boylenet-Labs/boylenet-atlas",
     "Boylenet-Labs/boylenet-grid",
     "Boylenet-Labs/boylenet-bench",
-    "Boylenet-Labs/boylenet-ecosystem",
     "Boylenet-Labs/observatory",
 )
 
@@ -160,6 +160,25 @@ def test_public_release_packaging_license_gitignore_and_copy() -> None:
             assert phrase not in content, f"{rel_file.name} still contains retired phrase"
 
 
+def test_documented_pytest_invocation_suppresses_bytecode() -> None:
+    """A documented pytest run must not leave __pycache__ for the strict gate to reject."""
+    expected = "PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider -q"
+
+    readme = (KIT_ROOT / "README.md").read_text(encoding="utf-8")
+    readme_block = readme.split("## Local Verification", 1)[1]
+    readme_block = readme_block.split("```bash\n", 1)[1].split("```", 1)[0]
+
+    html_text = TOUR_HTML_PATH.read_text(encoding="utf-8")
+    html_array = html_text.split("const COMMANDS = [", 1)[1].split("];", 1)[0]
+
+    for source, commands in (
+        ("README.md", readme_block.splitlines()),
+        ("ecosystem_interactive_tour.html", json.loads(f"[{html_array}]")),
+    ):
+        pytest_commands = [cmd for cmd in commands if "pytest" in cmd]
+        assert pytest_commands == [expected], f"{source}: {pytest_commands}"
+
+
 def test_profile_readme_covers_all_projects_and_principles() -> None:
     text = (KIT_ROOT / "profile" / "README.md").read_text(encoding="utf-8")
     for project in REQUIRED_PROJECTS:
@@ -189,7 +208,7 @@ def test_profile_readme_covers_all_projects_and_principles() -> None:
         "| `Boylenet-Labs/atlas` | `boylenet-atlas` |",
         "| `Boylenet-Labs/grid` | `boylenet-grid` |",
         "| `Boylenet-Labs/bench` | `boylenet-bench` |",
-        "| `boylenet-ecosystem` | Forthcoming / planned | MIT |",
+        "| `Boylenet-Labs/boylenet-ecosystem` | `boylenet-ecosystem` |",
         "| `observatory` | Forthcoming / planned | Apache-2.0 |",
         "| `Boylenet-Labs/triad` | Bundle checksum check | "
         "`sha256sum -c benchmarks/receipts/SHA256SUMS` |",
