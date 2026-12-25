@@ -24,9 +24,9 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://github.com/Boylenet-Labs"
-Repository = "https://github.com/Boylenet-Labs/.github"
-Documentation = "https://github.com/Boylenet-Labs/.github/blob/main/profile/README.md"
-Issues = "https://github.com/Boylenet-Labs/.github/issues"
+Repository = "https://github.com/Boylenet-Labs/showcase-kit"
+Documentation = "https://github.com/Boylenet-Labs/showcase-kit"
+Issues = "https://github.com/Boylenet-Labs/showcase-kit/issues"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

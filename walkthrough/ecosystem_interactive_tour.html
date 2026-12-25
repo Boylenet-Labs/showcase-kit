@@ -1203,7 +1203,7 @@
 
       const COMMANDS = [
         "python3 scripts/verify_opsec_gate.py --strict .",
-        "pytest -p no:cacheprovider -q",
+        "PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider -q",
         "ruff check --no-cache .",
         "mypy --strict --no-incremental --cache-dir /dev/null scripts tests",
         "sha256sum -c SHA256SUMS.txt"
