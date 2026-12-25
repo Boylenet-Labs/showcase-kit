@@ -28,7 +28,7 @@
 | --- | --- | --- | --- | --- |
 | `Boylenet-Labs/atlas` | `boylenet-atlas` | Topology & capability manifests | Apache-2.0 | Read-only hardware probing (`cpu_numa`, `accelerators`, `fabric_links`), `atlas.v1` validation, 5-tier SHA-256 fingerprinting (`hardware_fp`, `firmware_fp`, `software_fp`, `topology_fp`, `roofline_fp` + `cluster_topology_fp`), `atlas diff` drift detection, NFD/DRA preview export, and mandatory OPSEC sanitization. |
 | `Boylenet-Labs/grid` | `boylenet-grid` | Power-aware admission simulator | Apache-2.0 | Strictly `simulation_only` electrical-graph DAG solver (`grid_policy.schema.json`, `schema_version: "1.0.0"`). Models NEC 80% continuous branch limits (`1,440 W` / `1,920 W` / `2,880 W` at `120 V` single-phase), provenance safety multipliers (`1.00x` wall UPS to `1.30x` RAPL package), freshness/stale-storm/frozen-gauge guards, `ALLOW`/`DEFER`/`DENY` admission, and `P0`-protected deterministic shedding. |
-| `Boylenet-Labs/bench` | `boylenet-bench` | Reproducibility & stats verifier | Apache-2.0 | Zero-dependency Python 3.12+ library and CLI (`boylenet-bench/v1`). Strict receipt validation, IEC binary unit checks, paired Wilcoxon signed-rank / Mann-Whitney U, seeded bootstrap 95% CIs, Holm-Bonferroni `p_holm`, 4-state operating-region verdicts, README-vs-receipt drift checks, Replay v0.1, 12-class OPSEC gate, leaf adapters, and BMF export. |
+| `Boylenet-Labs/bench` | `boylenet-bench` | Reproducibility & stats verifier | Apache-2.0 | Zero-dependency Python 3.12+ library and CLI (`boylenet-bench/v1`). Strict receipt validation, IEC binary unit checks, paired Wilcoxon signed-rank / Mann-Whitney U, seeded bootstrap 95% CIs, Holm-Bonferroni `p_holm`, 4-state operating-region verdicts, README-vs-receipt drift checks, Replay v0.1, 13-class OPSEC gate, leaf adapters, and BMF export. |
 
 ### Empirical Systems Research Suites (Live Public Repositories)
 
@@ -71,7 +71,7 @@ Every live repository runs locally in read-only, offline, or simulation-only mod
 | `Boylenet-Labs/bench` (`boylenet-bench`) | `python3 -m pip install -e ".[dev]"` | `boylenet-bench opsec-check --self-test && boylenet-bench drift-check --self-test` | Offline verifier, fail-closed on NaN / drift / leaks |
 | `Boylenet-Labs/triad` | Bundle checksum check | `sha256sum -c benchmarks/receipts/SHA256SUMS` | Pinned receipts + RAPL non-wall disclosure |
 | `Boylenet-Labs/turing` | Bundle checksum check | `sha256sum -c benchmarks/receipts/SHA256SUMS && pytest -v` | 53 pinned receipts, standalone OPSEC test |
-| `Boylenet-Labs/fabric` | Template verification | `pytest -v && ruff check --no-cache .` | Fail-closed unpopulated placeholder gate |
+| `Boylenet-Labs/fabric` | Template verification | `make crc32c && pytest -v && ruff check --no-cache .` | Fail-closed unpopulated placeholder gate |
 | `Boylenet-Labs/multipath` | Bundle checksum check | `sha256sum -c benchmarks/receipts/SHA256SUMS && pytest -v` | Immutable negative control preserved |
 | `boylenet-ecosystem` *(forthcoming)* | `python3 -m pip install -e .` *(when published)* | `boylenet-ecosystem demo-pipeline --json` | Offline, zero runtime deps, missing peers -> `COULD_NOT_LOOK` |
 | `observatory` *(forthcoming)* | `python3 -m pip install -e ".[dev]"` *(when published)* | `pytest -v && mypy --strict src tests` | Zero network calls, `>= 60 s` delay buffer enforced |

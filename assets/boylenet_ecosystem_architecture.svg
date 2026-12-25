@@ -271,7 +271,7 @@
     <text x="758" y="550" text-anchor="middle" class="pill-txt" fill="var(--accent-green)">4</text>
     <text x="775" y="550" class="code-sm">Drift &amp; OPSEC Gate</text>
     <text x="750" y="574" class="body-sm">README vs. receipt drift check</text>
-    <text x="750" y="591" class="body-sm">12-class leak &amp; secret scanner</text>
+    <text x="750" y="591" class="body-sm">13-class leak &amp; secret scanner</text>
     <text x="750" y="606" class="code-xs">Fail-closed thermal purity gate</text>
 
     <rect x="738" y="628" width="228" height="30" rx="6" fill="var(--accent-green-chip)" />
