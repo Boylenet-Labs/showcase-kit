@@ -1,0 +1,394 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Boylenet-Labs Ecosystem Architecture</title>
+  <desc id="svg-desc">Publication-grade architecture diagram showing independent standalone Boylenet-Labs repositories, optional boylenet.ecosystem.v1 capability discovery contracts, the strict boylenet-grid simulation-only firewall, the boylenet-bench reproducible receipt pipeline, and the delayed one-way observatory public snapshot boundary.</desc>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-panel: #f1f5f9;
+      --bg-badge: #e2e8f0;
+      --border-outer: #cbd5e1;
+      --border-card: #cbd5e1;
+      --ink-primary: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+
+      --accent-blue: #0284c7;
+      --accent-blue-bg: #f0f9ff;
+      --accent-blue-border: #7dd3fc;
+      --accent-blue-chip: #e0f2fe;
+
+      --accent-warn: #c2410c;
+      --accent-warn-bg: #fff7ed;
+      --accent-warn-border: #ea580c;
+      --accent-deny-bg: #fef2f2;
+      --accent-deny-border: #fca5a5;
+      --accent-deny-ink: #991b1b;
+
+      --accent-green: #047857;
+      --accent-green-bg: #ecfdf5;
+      --accent-green-border: #6ee7b7;
+      --accent-green-chip: #d1fae5;
+
+      --accent-violet: #6d28d9;
+      --accent-violet-bg: #f5f3ff;
+      --accent-violet-border: #c4b5fd;
+      --accent-violet-chip: #ede9fe;
+
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #0b1120;
+        --bg-card: #111827;
+        --bg-panel: #0f172a;
+        --bg-badge: #1e293b;
+        --border-outer: #334155;
+        --border-card: #334155;
+        --ink-primary: #f1f5f9;
+        --ink-secondary: #cbd5e1;
+        --ink-muted: #94a3b8;
+
+        --accent-blue: #38bdf8;
+        --accent-blue-bg: #082f49;
+        --accent-blue-border: #0369a1;
+        --accent-blue-chip: #0c4a6e;
+
+        --accent-warn: #fb923c;
+        --accent-warn-bg: #271206;
+        --accent-warn-border: #f97316;
+        --accent-deny-bg: #3b0a0a;
+        --accent-deny-border: #991b1b;
+        --accent-deny-ink: #fecaca;
+
+        --accent-green: #34d399;
+        --accent-green-bg: #052e22;
+        --accent-green-border: #059669;
+        --accent-green-chip: #064e3b;
+
+        --accent-violet: #a78bfa;
+        --accent-violet-bg: #1e1338;
+        --accent-violet-border: #7c3aed;
+        --accent-violet-chip: #2e1065;
+      }
+    }
+
+    .title { font: 700 24px var(--sans); fill: var(--ink-primary); letter-spacing: -0.02em; }
+    .subtitle { font: 400 13px var(--sans); fill: var(--ink-muted); }
+    .section-kicker { font: 700 10px var(--mono); letter-spacing: 0.08em; }
+    .card-title { font: 700 14px var(--mono); fill: var(--ink-primary); }
+    .card-h2 { font: 700 17px var(--mono); fill: var(--ink-primary); }
+    .body { font: 400 11.5px var(--sans); fill: var(--ink-secondary); }
+    .body-sm { font: 400 10.5px var(--sans); fill: var(--ink-muted); }
+    .code-sm { font: 600 10.5px var(--mono); fill: var(--ink-primary); }
+    .code-xs { font: 500 9.8px var(--mono); fill: var(--ink-secondary); }
+    .pill-txt { font: 700 9.5px var(--mono); letter-spacing: 0.03em; }
+    .edge-lbl { font: 600 9.5px var(--mono); }
+    .legend-txt { font: 600 11px var(--sans); fill: var(--ink-secondary); }
+    .footer-mono { font: 500 10.5px var(--mono); fill: var(--ink-muted); }
+  </style>
+
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-blue)" />
+    </marker>
+    <marker id="arrow-warn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-warn)" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-green)" />
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-violet)" />
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas Card -->
+  <rect x="14" y="14" width="1252" height="772" rx="16" fill="var(--bg-page)" stroke="var(--border-outer)" stroke-width="1.5" />
+
+  <!-- Header -->
+  <g id="header">
+    <rect x="44" y="38" width="6" height="44" rx="3" fill="var(--accent-blue)" />
+    <text x="62" y="57" class="title">Boylenet-Labs Ecosystem Architecture</text>
+    <text x="62" y="78" class="subtitle">Standalone-First Independent Repositories  &#183;  Optional Contract Discovery  &#183;  Fail-Closed Verification</text>
+    <rect x="922" y="42" width="318" height="32" rx="16" fill="var(--accent-green-bg)" stroke="var(--accent-green-border)" stroke-width="1.2" />
+    <circle cx="942" cy="58" r="4.5" fill="var(--accent-green)" />
+    <text x="955" y="61.5" class="pill-txt" fill="var(--accent-green)">PUBLIC RELEASE  &#183;  OPSEC-CLEAN  &#183;  OFFLINE</text>
+    <line x1="44" y1="98" x2="1236" y2="98" stroke="var(--border-outer)" stroke-width="1" />
+  </g>
+
+  <!-- Column 1: Independent Standalone Repositories -->
+  <g id="col-independent-repos">
+    <rect x="34" y="114" width="296" height="560" rx="12" fill="var(--bg-panel)" stroke="var(--border-outer)" stroke-width="1.2" />
+    <text x="52" y="136" class="section-kicker" fill="var(--ink-muted)">INDEPENDENT STANDALONE REPOS</text>
+
+    <!-- 1. boylenet-atlas -->
+    <g id="repo-atlas">
+      <rect x="50" y="150" width="264" height="86" rx="9" fill="var(--bg-card)" stroke="var(--border-card)" stroke-width="1.2" />
+      <text x="64" y="176" class="card-title">boylenet-atlas</text>
+      <rect x="228" y="162" width="72" height="20" rx="6" fill="var(--bg-badge)" />
+      <text x="264" y="175.5" text-anchor="middle" class="pill-txt" fill="var(--ink-secondary)">atlas.v1</text>
+      <text x="64" y="198" class="body">Read-only topology &amp; capability probe</text>
+      <text x="64" y="218" class="code-xs">5-tier SHA-256 &#183; NFD/DRA &#183; sanitizer</text>
+    </g>
+
+    <!-- 2. triad -->
+    <g id="repo-triad">
+      <rect x="50" y="250" width="264" height="86" rx="9" fill="var(--bg-card)" stroke="var(--border-card)" stroke-width="1.2" />
+      <text x="64" y="276" class="card-title">triad</text>
+      <rect x="228" y="262" width="72" height="20" rx="6" fill="var(--bg-badge)" />
+      <text x="264" y="275.5" text-anchor="middle" class="pill-txt" fill="var(--ink-secondary)">triad.v1</text>
+      <text x="64" y="298" class="body">Arrow Lake-S 35 W concurrency suite</text>
+      <text x="64" y="318" class="code-xs">CPU + Arc + NPU 3720 &#183; RAPL only</text>
+    </g>
+
+    <!-- 3. turing -->
+    <g id="repo-turing">
+      <rect x="50" y="350" width="264" height="86" rx="9" fill="var(--bg-card)" stroke="var(--border-card)" stroke-width="1.2" />
+      <text x="64" y="376" class="card-title">turing</text>
+      <rect x="228" y="362" width="72" height="20" rx="6" fill="var(--bg-badge)" />
+      <text x="264" y="375.5" text-anchor="middle" class="pill-txt" fill="var(--ink-secondary)">sm_75</text>
+      <text x="64" y="398" class="body">Legacy Turing kernel &amp; serving study</text>
+      <text x="64" y="418" class="code-xs">53 receipts &#183; 72-shape GEMM sweep</text>
+    </g>
+
+    <!-- 4. fabric -->
+    <g id="repo-fabric">
+      <rect x="50" y="450" width="264" height="86" rx="9" fill="var(--bg-card)" stroke="var(--border-card)" stroke-width="1.2" />
+      <text x="64" y="476" class="card-title">fabric</text>
+      <rect x="218" y="462" width="82" height="20" rx="6" fill="var(--bg-badge)" />
+      <text x="259" y="475.5" text-anchor="middle" class="pill-txt" fill="var(--ink-secondary)">codec_ab.v1</text>
+      <text x="64" y="498" class="body">Dual-T4 disaggregated KV-cache A/B</text>
+      <text x="64" y="518" class="code-xs">m=4 locked family &#183; 1 Hz replay tmpl</text>
+    </g>
+
+    <!-- 5. multipath -->
+    <g id="repo-multipath">
+      <rect x="50" y="550" width="264" height="86" rx="9" fill="var(--bg-card)" stroke="var(--border-card)" stroke-width="1.2" />
+      <text x="64" y="576" class="card-title">multipath</text>
+      <rect x="208" y="562" width="92" height="20" rx="6" fill="var(--bg-badge)" />
+      <text x="254" y="575.5" text-anchor="middle" class="pill-txt" fill="var(--ink-secondary)">GPL-2.0-only</text>
+      <text x="64" y="598" class="body">USB-C xhci_dbc + MPTCP scheduler</text>
+      <text x="64" y="618" class="code-xs">4.4 Gbps &#183; 0.002 Gbps neg. control</text>
+    </g>
+
+    <text x="182" y="658" text-anchor="middle" class="body-sm">No sibling install required to run or test</text>
+  </g>
+
+  <!-- Column 2 Top: Optional Contract Bus (boylenet-ecosystem) -->
+  <g id="col-ecosystem-bus">
+    <rect x="372" y="114" width="314" height="252" rx="12" fill="var(--accent-blue-bg)" stroke="var(--accent-blue-border)" stroke-width="1.6" />
+    <text x="390" y="136" class="section-kicker" fill="var(--accent-blue)">OPTIONAL CONTRACT DISCOVERY BUS</text>
+    <text x="390" y="162" class="card-h2">boylenet-ecosystem</text>
+    <rect x="614" y="146" width="54" height="22" rx="6" fill="var(--accent-blue-chip)" stroke="var(--accent-blue-border)" stroke-width="1" />
+    <text x="641" y="160.5" text-anchor="middle" class="pill-txt" fill="var(--accent-blue)">STDLIB</text>
+    <text x="390" y="182" class="body">Zero runtime deps &#183; Zero circular imports</text>
+
+    <rect x="388" y="196" width="282" height="39" rx="7" fill="var(--bg-card)" stroke="var(--accent-blue-border)" stroke-width="1" />
+    <text x="401" y="213" class="code-sm">entry_points: boylenet.ecosystem.v1</text>
+    <text x="401" y="227" class="code-xs">or optional local JSON manifest directory</text>
+
+    <rect x="388" y="245" width="282" height="39" rx="7" fill="var(--bg-card)" stroke="var(--accent-blue-border)" stroke-width="1" />
+    <text x="401" y="262" class="code-sm">Draft 2020-12 Bundled Schemas</text>
+    <text x="401" y="276" class="code-xs">capability.v1  &#183;  receipt.v1</text>
+
+    <rect x="388" y="294" width="282" height="39" rx="7" fill="var(--bg-card)" stroke="var(--accent-blue-border)" stroke-width="1" />
+    <text x="401" y="311" class="code-sm">Missing Peer -&gt; COULD_NOT_LOOK</text>
+    <text x="401" y="325" class="code-xs">Graceful degrade &#183; never fabricates peers</text>
+
+    <text x="529" y="352" text-anchor="middle" class="code-xs">Dual-gen compat: current_v1 + legacy_adapted=true</text>
+  </g>
+
+  <!-- Column 2 Bottom: Strict Simulation-Only Firewall (boylenet-grid) -->
+  <g id="col-grid-firewall">
+    <rect x="372" y="402" width="314" height="272" rx="12" fill="var(--accent-warn-bg)" stroke="var(--accent-warn-border)" stroke-width="2" stroke-dasharray="8 5" />
+    <rect x="388" y="414" width="194" height="19" rx="5" fill="var(--accent-warn-border)" />
+    <text x="485" y="427" text-anchor="middle" class="pill-txt" fill="#ffffff">SIMULATION-ONLY FIREWALL</text>
+    <text x="668" y="427" text-anchor="end" class="pill-txt" fill="var(--accent-warn)">NO ACTUATION</text>
+
+    <text x="390" y="454" class="card-h2">boylenet-grid</text>
+    <text x="390" y="473" class="code-xs">execution_mode == "simulation_only"</text>
+
+    <rect x="388" y="486" width="282" height="50" rx="7" fill="var(--accent-deny-bg)" stroke="var(--accent-deny-border)" stroke-width="1.1" />
+    <text x="401" y="504" class="pill-txt" fill="var(--accent-deny-ink)">BLOCKED AT CONTRACT VALIDATION</text>
+    <text x="401" y="523" class="code-xs">network_egress &#183; hw_mutation &#183; subprocess</text>
+
+    <rect x="388" y="546" width="282" height="50" rx="7" fill="var(--accent-deny-bg)" stroke="var(--accent-deny-border)" stroke-width="1.1" />
+    <text x="401" y="564" class="pill-txt" fill="var(--accent-deny-ink)">REJECTED LIVE INTEGRATIONS</text>
+    <text x="401" y="583" class="code-xs">systemd_broker &#183; relay_hook.mode="enforced"</text>
+
+    <rect x="388" y="606" width="282" height="52" rx="7" fill="var(--bg-card)" stroke="var(--accent-warn-border)" stroke-width="1" />
+    <text x="401" y="624" class="pill-txt" fill="var(--accent-warn)">READ-ONLY INPUT -&gt; DRY-RUN VERDICT</text>
+    <text x="401" y="641" class="code-xs">NEC 80% DAG &#183; 1.00x-1.30x &#183; ALLOW/DEFER/DENY</text>
+    <text x="401" y="653" class="code-xs">P0-protected deterministic shed plan</text>
+  </g>
+
+  <!-- Column 3: Reproducible Receipt Pipeline (boylenet-bench) -->
+  <g id="col-bench-pipeline">
+    <rect x="722" y="114" width="260" height="560" rx="12" fill="var(--accent-green-bg)" stroke="var(--accent-green-border)" stroke-width="1.6" />
+    <text x="740" y="136" class="section-kicker" fill="var(--accent-green)">REPRODUCIBLE RECEIPT PIPELINE</text>
+    <text x="740" y="162" class="card-h2">boylenet-bench</text>
+    <text x="740" y="180" class="code-xs">boylenet-bench/v1 &#183; zero deps</text>
+
+    <!-- Stage 1 -->
+    <rect x="738" y="196" width="228" height="90" rx="8" fill="var(--bg-card)" stroke="var(--accent-green-border)" stroke-width="1.1" />
+    <circle cx="758" cy="216" r="10" fill="var(--accent-green-chip)" />
+    <text x="758" y="220" text-anchor="middle" class="pill-txt" fill="var(--accent-green)">1</text>
+    <text x="775" y="220" class="code-sm">Strict JSON &amp; Digest</text>
+    <text x="750" y="244" class="body-sm">RFC 8259 (no NaN / dup keys)</text>
+    <text x="750" y="261" class="body-sm">RFC 8785 canonical SHA-256</text>
+    <text x="750" y="276" class="code-xs">Content-bound receipt hash</text>
+
+    <line x1="852" y1="286" x2="852" y2="304" stroke="var(--accent-green)" stroke-width="1.6" marker-end="url(#arrow-green)" />
+
+    <!-- Stage 2 -->
+    <rect x="738" y="306" width="228" height="90" rx="8" fill="var(--bg-card)" stroke="var(--accent-green-border)" stroke-width="1.1" />
+    <circle cx="758" cy="326" r="10" fill="var(--accent-green-chip)" />
+    <text x="758" y="330" text-anchor="middle" class="pill-txt" fill="var(--accent-green)">2</text>
+    <text x="775" y="330" class="code-sm">Provenance &amp; Units</text>
+    <text x="750" y="354" class="code-xs">silicon: wall_overhead=false</text>
+    <text x="750" y="371" class="code-xs">wall:    wall_overhead=true</text>
+    <text x="750" y="386" class="code-xs">IEC binary MiB / 1024 guard</text>
+
+    <line x1="852" y1="396" x2="852" y2="414" stroke="var(--accent-green)" stroke-width="1.6" marker-end="url(#arrow-green)" />
+
+    <!-- Stage 3 -->
+    <rect x="738" y="416" width="228" height="90" rx="8" fill="var(--bg-card)" stroke="var(--accent-green-border)" stroke-width="1.1" />
+    <circle cx="758" cy="436" r="10" fill="var(--accent-green-chip)" />
+    <text x="758" y="440" text-anchor="middle" class="pill-txt" fill="var(--accent-green)">3</text>
+    <text x="775" y="440" class="code-sm">Honest Paired Stats</text>
+    <text x="750" y="464" class="body-sm">Wilcoxon / Mann-Whitney U</text>
+    <text x="750" y="481" class="body-sm">Seeded bootstrap 95% CIs</text>
+    <text x="750" y="496" class="code-xs">Holm p_holm &#183; 4-state verdict</text>
+
+    <line x1="852" y1="506" x2="852" y2="524" stroke="var(--accent-green)" stroke-width="1.6" marker-end="url(#arrow-green)" />
+
+    <!-- Stage 4 -->
+    <rect x="738" y="526" width="228" height="90" rx="8" fill="var(--bg-card)" stroke="var(--accent-green-border)" stroke-width="1.1" />
+    <circle cx="758" cy="546" r="10" fill="var(--accent-green-chip)" />
+    <text x="758" y="550" text-anchor="middle" class="pill-txt" fill="var(--accent-green)">4</text>
+    <text x="775" y="550" class="code-sm">Drift &amp; OPSEC Gate</text>
+    <text x="750" y="574" class="body-sm">README vs. receipt drift check</text>
+    <text x="750" y="591" class="body-sm">12-class leak &amp; secret scanner</text>
+    <text x="750" y="606" class="code-xs">Fail-closed thermal purity gate</text>
+
+    <rect x="738" y="628" width="228" height="30" rx="6" fill="var(--accent-green-chip)" />
+    <text x="852" y="646.5" text-anchor="middle" class="pill-txt" fill="var(--accent-green)">BMF EXPORT &amp; VERIFIED BUNDLE</text>
+  </g>
+
+  <!-- One-Way Delayed Airlock Divider -->
+  <g id="airlock-barrier">
+    <line x1="1006" y1="122" x2="1006" y2="660" stroke="var(--accent-violet)" stroke-width="1.8" stroke-dasharray="6 5" />
+    <rect x="989" y="138" width="34" height="20" rx="5" fill="var(--accent-violet)" />
+    <text x="1006" y="151.5" text-anchor="middle" class="pill-txt" fill="#ffffff">&gt;=60s</text>
+    <text x="1006" y="672" text-anchor="middle" class="edge-lbl" fill="var(--accent-violet)">1-WAY</text>
+  </g>
+
+  <!-- Column 4: Delayed Public Boundary (observatory) -->
+  <g id="col-observatory">
+    <rect x="1030" y="114" width="216" height="560" rx="12" fill="var(--accent-violet-bg)" stroke="var(--accent-violet-border)" stroke-width="1.6" />
+    <text x="1046" y="136" class="section-kicker" fill="var(--accent-violet)">PUBLIC BOUNDARY</text>
+    <text x="1046" y="162" class="card-h2">observatory</text>
+    <text x="1046" y="180" class="code-xs">public_snapshot.v1</text>
+
+    <rect x="1044" y="196" width="188" height="84" rx="8" fill="var(--bg-card)" stroke="var(--accent-violet-border)" stroke-width="1.1" />
+    <text x="1056" y="218" class="code-sm">14-Field Allowlist</text>
+    <text x="1056" y="239" class="code-xs">additionalProperties:</text>
+    <text x="1056" y="253" class="code-xs">false (strict root)</text>
+    <text x="1056" y="269" class="body-sm">No host IDs or job names</text>
+
+    <rect x="1044" y="294" width="188" height="96" rx="8" fill="var(--bg-card)" stroke="var(--accent-violet-border)" stroke-width="1.1" />
+    <text x="1056" y="316" class="code-sm">Delay &amp; Quantize</text>
+    <text x="1056" y="337" class="code-xs">UTC :00Z bucket buffer</text>
+    <text x="1056" y="352" class="code-xs">5% power &#183; 250 W step</text>
+    <text x="1056" y="367" class="code-xs">0.1 Gbps fabric step</text>
+    <text x="1056" y="381" class="body-sm">max_depth = 1442 buckets</text>
+
+    <rect x="1044" y="404" width="188" height="90" rx="8" fill="var(--bg-card)" stroke="var(--accent-violet-border)" stroke-width="1.1" />
+    <text x="1056" y="426" class="code-sm">OPSEC &amp; Provenance</text>
+    <text x="1056" y="447" class="body-sm">Entropy + base64 decode</text>
+    <text x="1056" y="464" class="code-xs">SIMULATED |</text>
+    <text x="1056" y="479" class="code-xs">DELAYED_AGGREGATE</text>
+
+    <rect x="1044" y="508" width="188" height="108" rx="8" fill="var(--bg-card)" stroke="var(--accent-violet-border)" stroke-width="1.1" />
+    <text x="1056" y="530" class="code-sm">Consumer Verifier</text>
+    <text x="1056" y="551" class="code-xs">ACTIVE &#183; DEGRADED</text>
+    <text x="1056" y="566" class="code-xs">MAINTENANCE &#183; STALE</text>
+    <text x="1056" y="581" class="code-xs">OFFLINE -&gt; snap=None</text>
+    <text x="1056" y="601" class="body-sm">TTL 60-300 s &#183; SHA bind</text>
+
+    <rect x="1044" y="628" width="188" height="30" rx="6" fill="var(--accent-violet-chip)" />
+    <text x="1138" y="646.5" text-anchor="middle" class="pill-txt" fill="var(--accent-violet)">NO REVERSE CONTROL PATH</text>
+  </g>
+
+  <!-- Edges / Dataflow Connectors -->
+  <g id="connectors" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Stubs from all 5 repos into collector bus x=350 -->
+    <path d="M 314 193 L 350 193" stroke="var(--accent-blue)" stroke-width="1.4" />
+    <path d="M 314 293 L 350 293" stroke="var(--accent-blue)" stroke-width="1.4" />
+    <path d="M 314 393 L 350 393" stroke="var(--accent-blue)" stroke-width="1.4" />
+    <path d="M 314 493 L 350 493" stroke="var(--accent-blue)" stroke-width="1.4" />
+    <path d="M 314 593 L 350 593" stroke="var(--accent-blue)" stroke-width="1.4" />
+    <!-- Vertical bus -->
+    <line x1="350" y1="193" x2="350" y2="593" stroke="var(--accent-blue)" stroke-width="1.6" />
+    <!-- Bus -> boylenet-ecosystem -->
+    <path d="M 350 240 L 369 240" stroke="var(--accent-blue)" stroke-width="1.8" marker-end="url(#arrow-blue)" />
+    <rect x="331" y="216" width="38" height="14" rx="4" fill="var(--bg-page)" />
+    <text x="350" y="226" text-anchor="middle" class="edge-lbl" fill="var(--accent-blue)">opt</text>
+
+    <!-- Bus -> boylenet-grid (read-only dashed feed) -->
+    <path d="M 350 520 L 369 520" stroke="var(--accent-warn)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-warn)" />
+    <rect x="332" y="527" width="36" height="14" rx="4" fill="var(--bg-page)" />
+    <text x="350" y="537" text-anchor="middle" class="edge-lbl" fill="var(--accent-warn)">r/o</text>
+
+    <!-- boylenet-ecosystem -> boylenet-grid (schema enforcement) -->
+    <path d="M 529 366 L 529 399" stroke="var(--accent-blue)" stroke-width="1.8" marker-end="url(#arrow-blue)" />
+    <rect x="537" y="375" width="98" height="16" rx="4" fill="var(--bg-page)" />
+    <text x="542" y="386.5" class="edge-lbl" fill="var(--accent-blue)">schema guard</text>
+
+    <!-- boylenet-ecosystem -> boylenet-bench (normalized receipts) -->
+    <path d="M 686 240 L 719 240" stroke="var(--accent-green)" stroke-width="1.9" marker-end="url(#arrow-green)" />
+    <rect x="688" y="216" width="32" height="14" rx="4" fill="var(--bg-page)" />
+    <text x="704" y="226" text-anchor="middle" class="edge-lbl" fill="var(--accent-green)">v1</text>
+
+    <!-- boylenet-grid -> boylenet-bench (dry-run receipt only) -->
+    <path d="M 686 550 L 719 550" stroke="var(--accent-green)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-green)" />
+    <rect x="687" y="527" width="34" height="14" rx="4" fill="var(--bg-page)" />
+    <text x="704" y="537" text-anchor="middle" class="edge-lbl" fill="var(--accent-green)">sim</text>
+
+    <!-- boylenet-bench -> observatory across 1-way airlock -->
+    <path d="M 982 344 L 1027 344" stroke="var(--accent-violet)" stroke-width="2" marker-end="url(#arrow-violet)" />
+    <rect x="987" y="322" width="38" height="14" rx="4" fill="var(--bg-page)" />
+    <text x="1006" y="332" text-anchor="middle" class="edge-lbl" fill="var(--accent-violet)">agg</text>
+  </g>
+
+  <!-- Footer Legend -->
+  <g id="legend">
+    <rect x="34" y="694" width="1212" height="68" rx="10" fill="var(--bg-panel)" stroke="var(--border-outer)" stroke-width="1" />
+
+    <!-- Swatch 1 -->
+    <rect x="58" y="712" width="16" height="12" rx="3" fill="var(--bg-card)" stroke="var(--border-card)" stroke-width="1.3" />
+    <text x="82" y="722" class="legend-txt">Standalone Repo</text>
+
+    <!-- Swatch 2 -->
+    <rect x="218" y="712" width="16" height="12" rx="3" fill="var(--accent-blue-bg)" stroke="var(--accent-blue)" stroke-width="1.5" />
+    <text x="242" y="722" class="legend-txt">Optional Contract (boylenet.ecosystem.v1)</text>
+
+    <!-- Swatch 3 -->
+    <rect x="526" y="712" width="16" height="12" rx="3" fill="var(--accent-warn-bg)" stroke="var(--accent-warn-border)" stroke-width="1.6" stroke-dasharray="3 2" />
+    <text x="550" y="722" class="legend-txt">simulation_only Firewall</text>
+
+    <!-- Swatch 4 -->
+    <rect x="742" y="712" width="16" height="12" rx="3" fill="var(--accent-green-bg)" stroke="var(--accent-green)" stroke-width="1.5" />
+    <text x="766" y="722" class="legend-txt">Verified Receipt Pipeline</text>
+
+    <!-- Swatch 5 -->
+    <rect x="960" y="712" width="16" height="12" rx="3" fill="var(--accent-violet-bg)" stroke="var(--accent-violet)" stroke-width="1.5" stroke-dasharray="3 2" />
+    <text x="984" y="722" class="legend-txt">One-Way Delayed Airlock</text>
+
+    <line x1="58" y1="736" x2="1222" y2="736" stroke="var(--border-outer)" stroke-width="0.8" />
+    <text x="640" y="753" text-anchor="middle" class="footer-mono">Zero circular dependencies  &#183;  Zero external fonts or links  &#183;  Zero mock telemetry  &#183;  Missing peers resolve to COULD_NOT_LOOK</text>
+  </g>
+</svg>

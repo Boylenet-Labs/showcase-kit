@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none';" />
+  <title>Boylenet-Labs Ecosystem Interactive Tour (Offline)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --ink: #0f172a;
+      --ink-sec: #334155;
+      --muted: #64748b;
+      --blue: #0284c7;
+      --blue-bg: #e0f2fe;
+      --green: #047857;
+      --green-bg: #d1fae5;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --violet: #6d28d9;
+      --violet-bg: #ede9fe;
+      --code-bg: #0f172a;
+      --code-ink: #e2e8f0;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-alt: #0f172a;
+        --border: #334155;
+        --ink: #f1f5f9;
+        --ink-sec: #cbd5e1;
+        --muted: #94a3b8;
+        --blue: #38bdf8;
+        --blue-bg: #0c4a6e;
+        --green: #34d399;
+        --green-bg: #064e3b;
+        --warn: #fbbf24;
+        --warn-bg: #451a03;
+        --red: #f87171;
+        --red-bg: #450a0a;
+        --violet: #a78bfa;
+        --violet-bg: #2e1065;
+        --code-bg: #020617;
+        --code-ink: #e2e8f0;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #0f172a;
+      --border: #334155;
+      --ink: #f1f5f9;
+      --ink-sec: #cbd5e1;
+      --muted: #94a3b8;
+      --blue: #38bdf8;
+      --blue-bg: #0c4a6e;
+      --green: #34d399;
+      --green-bg: #064e3b;
+      --warn: #fbbf24;
+      --warn-bg: #451a03;
+      --red: #f87171;
+      --red-bg: #450a0a;
+      --violet: #a78bfa;
+      --violet-bg: #2e1065;
+      --code-bg: #020617;
+      --code-ink: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-sec);
+    }
+    .badge.green { background: var(--green-bg); color: var(--green); border-color: transparent; }
+    .badge.blue { background: var(--blue-bg); color: var(--blue); border-color: transparent; }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+    .badge.red { background: var(--red-bg); color: var(--red); border-color: transparent; }
+    .badge.violet { background: var(--violet-bg); color: var(--violet); border-color: transparent; }
+    button {
+      font-family: var(--sans);
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    button:hover { border-color: var(--blue); }
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0;
+    }
+    nav.tabs button.active {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+    section.panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    section.panel.active { display: block; }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+    .lead {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .mode-bar button.active {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+    .peer-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .peer-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .peer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .peer-head label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .peer-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    pre {
+      margin: 0;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.48;
+      padding: 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      max-height: 460px;
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .control-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    select {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .verdict-box {
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+    .verdict-box.pass { background: var(--green-bg); color: var(--green); border-color: var(--green); }
+    .verdict-box.fail { background: var(--red-bg); color: var(--red); border-color: var(--red); }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .chip-row button.active {
+      background: var(--violet);
+      color: #ffffff;
+      border-color: var(--violet);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .cmd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+    footer {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <h1>Boylenet-Labs Ecosystem Interactive Tour</h1>
+        <p>Self-contained offline walkthrough &#183; Standalone vs. integrated discovery, safety contracts, and sanitized receipts</p>
+      </div>
+      <div class="header-actions">
+        <span class="badge green">ZERO NETWORK</span>
+        <span class="badge blue">PUBLIC RELEASE</span>
+        <button type="button" id="theme-toggle">Toggle Theme</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Walkthrough sections">
+      <button type="button" class="active" data-tab="modes" role="tab" aria-selected="true">1. Standalone vs. Integrated</button>
+      <button type="button" data-tab="schemas" role="tab" aria-selected="false">2. Contract Schemas &amp; Safety Gate</button>
+      <button type="button" data-tab="receipts" role="tab" aria-selected="false">3. Sample Receipts &amp; Provenance</button>
+      <button type="button" data-tab="verify" role="tab" aria-selected="false">4. OPSEC &amp; Verification Suite</button>
+    </nav>
+
+    <!-- TAB 1 -->
+    <section id="tab-modes" class="panel active" role="tabpanel">
+      <h2>Standalone-First vs. Integrated Discovery Mode</h2>
+      <p class="lead">Every Boylenet-Labs repository operates completely independently. Toggle between Standalone Mode and Integrated Mode (<code>boylenet.ecosystem.v1</code>) and check/uncheck installed peers to inspect how missing peers resolve cleanly to <code>COULD_NOT_LOOK</code> with zero crashes or fabricated telemetry.</p>
+
+      <div class="mode-bar">
+        <button type="button" id="btn-standalone" class="active">Standalone Mode (No Siblings)</button>
+        <button type="button" id="btn-integrated">Integrated Discovery Mode (boylenet.ecosystem.v1)</button>
+        <button type="button" id="btn-select-all">Select All Peers</button>
+        <button type="button" id="btn-select-min">Minimal Pair Only</button>
+        <span id="mode-summary" class="badge blue"></span>
+      </div>
+
+      <div id="peer-grid" class="peer-list"></div>
+
+      <div class="card">
+        <div class="control-row" style="justify-content: space-between; margin-bottom: 8px;">
+          <strong style="font-size: 0.88rem;">Simulated Discovery Output (Offline Contract Preview)</strong>
+          <span class="badge warn">SYNTHETIC PREVIEW</span>
+        </div>
+        <pre id="discovery-json"></pre>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="tab-schemas" class="panel" role="tabpanel">
+      <h2>Capability, Receipt &amp; Public Snapshot Contract Schemas</h2>
+      <p class="lead">Canonical schemas below are full Draft 2020-12 JSON Schemas (using RFC 3986 URNs so this local HTML artifact contains zero external URLs) that validate all 7 embedded capability, receipt, and snapshot examples. Test the interactive <code>boylenet-grid</code> simulation-only safety firewall on the right.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="chip-row" id="schema-buttons">
+            <button type="button" class="active" data-schema="capability">capability.v1</button>
+            <button type="button" data-schema="receipt">receipt.v1</button>
+            <button type="button" data-schema="snapshot">public_snapshot.v1</button>
+          </div>
+          <pre id="schema-viewer"></pre>
+        </div>
+
+        <div class="card">
+          <h3 style="margin: 0 0 8px; font-size: 0.98rem;">Interactive <code>simulation_only</code> Safety Validator</h3>
+          <p style="margin: 0 0 12px; font-size: 0.83rem; color: var(--muted);">Evaluates exact fail-closed <code>allOf</code> invariants on a strict 12-field <code>boylenet.ecosystem.capability.v1</code> manifest alongside a separate <code>grid_policy.schema.json</code> (<code>schema_version: "1.0.0"</code>) integration guard preview.</p>
+          <div class="control-row">
+            <label for="sim-project">project_id:
+              <select id="sim-project">
+                <option value="boylenet-grid" selected>boylenet-grid</option>
+                <option value="boylenet-atlas">boylenet-atlas</option>
+                <option value="boylenet-bench">boylenet-bench</option>
+              </select>
+            </label>
+            <label for="sim-mode">execution_mode:
+              <select id="sim-mode">
+                <option value="simulation_only" selected>simulation_only</option>
+                <option value="offline_analysis">offline_analysis</option>
+                <option value="live_optional">live_optional</option>
+              </select>
+            </label>
+          </div>
+          <div class="control-row">
+            <label><input type="checkbox" id="flag-net" /> network_egress</label>
+            <label><input type="checkbox" id="flag-hw" /> live_hardware_mutation</label>
+            <label><input type="checkbox" id="flag-sub" /> subprocess_execution</label>
+          </div>
+          <div class="control-row">
+            <label><input type="checkbox" id="flag-broker" /> live systemd_broker</label>
+            <label><input type="checkbox" id="flag-relay" /> relay_hook.mode="enforced"</label>
+          </div>
+          <div id="safety-verdict" class="verdict-box pass">PASS: Manifest satisfies boylenet.ecosystem.capability.v1 and simulation_only invariants.</div>
+          <strong style="display: block; margin: 0 0 6px; font-size: 0.8rem; color: var(--muted);">Strict <code>boylenet.ecosystem.capability.v1</code> Manifest</strong>
+          <pre id="safety-payload"></pre>
+          <strong style="display: block; margin: 12px 0 6px; font-size: 0.8rem; color: var(--muted);">Separate Grid Policy Preview (<code>grid_policy.schema.json</code> &#183; <code>schema_version: "1.0.0"</code>)</strong>
+          <pre id="safety-policy-preview"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section id="tab-receipts" class="panel" role="tabpanel">
+      <h2>Sanitized Sample Receipts &amp; Power Provenance Guard</h2>
+      <p class="lead">Every sample below is sanitized and explicitly labeled for provenance. Toggle the simulated fault switch to see why mixing silicon counters (<code>rapl_pkg</code>, <code>rapl_psys</code>, <code>nvml_board</code>) with wall-meter overhead flags fails closed.</p>
+
+      <div class="chip-row" id="receipt-buttons">
+        <button type="button" class="active" data-receipt="triad">triad (synthetic RAPL)</button>
+        <button type="button" data-receipt="grid">boylenet-grid (simulation_only)</button>
+        <button type="button" data-receipt="multipath">multipath (pinned negative control)</button>
+        <button type="button" data-receipt="observatory">observatory (public_snapshot.v1)</button>
+      </div>
+
+      <div class="control-row">
+        <label><input type="checkbox" id="inject-provenance-bug" /> Inject mismatch fault: set <code>includes_wall_overhead = true</code> on silicon counter</label>
+      </div>
+
+      <div id="receipt-verdict" class="verdict-box pass"></div>
+      <div class="grid-2">
+        <div class="card">
+          <strong style="display: block; margin-bottom: 8px; font-size: 0.86rem;">Receipt / Snapshot JSON</strong>
+          <pre id="receipt-json"></pre>
+        </div>
+        <div class="card">
+          <strong style="display: block; margin-bottom: 8px; font-size: 0.86rem;">Provenance &amp; Audit Notes</strong>
+          <div id="receipt-notes" style="font-size: 0.88rem; color: var(--ink-sec);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section id="tab-verify" class="panel" role="tabpanel">
+      <h2>Fail-Closed OPSEC &amp; Integrity Verification</h2>
+      <p class="lead">All artifacts in this showcase kit pass automated fail-closed OPSEC, XML/SVG, zero-network HTML, and integrity scanning across source, config, and extensionless files before release.</p>
+
+      <table style="margin-bottom: 18px;">
+        <thead>
+          <tr>
+            <th>Gate Check</th>
+            <th>Invariant Enforced</th>
+            <th>Scope</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Private IP / LAN Guard</strong></td>
+            <td>Zero RFC 1918, RFC 6598, loopback, link-local, masked LAN octets, or IPv6 ULA/link-local (RFC 4193 / RFC 4291)</td>
+            <td>All tracked &amp; extensionless text files</td>
+          </tr>
+          <tr>
+            <td><strong>Path &amp; Identity Guard</strong></td>
+            <td>Zero user home paths, root paths, Windows user paths, personal emails, or residual cache directories</td>
+            <td>All tracked &amp; extensionless text files</td>
+          </tr>
+          <tr>
+            <td><strong>Hardware Serial / Tag Guard</strong></td>
+            <td>Zero Dell 7-char uppercase service tags or serial-labeled asset codes</td>
+            <td>All tracked &amp; extensionless text files</td>
+          </tr>
+          <tr>
+            <td><strong>Credential &amp; Cookie Guard</strong></td>
+            <td>Zero GitHub classic/PAT tokens, Google/HF/OpenAI/AWS/Slack API keys, private keys, JWTs, or session cookies</td>
+            <td>All tracked &amp; extensionless text files</td>
+          </tr>
+          <tr>
+            <td><strong>Zero-Network &amp; SVG XSS Guard</strong></td>
+            <td>Zero external HTTP/S URLs in HTML/SVG, zero SVG inline event handlers, and zero active/inline SVG script URIs</td>
+            <td>HTML &amp; SVG</td>
+          </tr>
+          <tr>
+            <td><strong>XML &amp; Relative Link Integrity</strong></td>
+            <td>Strict XML parse for SVG and zero broken relative Markdown/HTML links</td>
+            <td>SVG, MD &amp; HTML</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin: 0 0 10px; font-size: 0.96rem;">Run Locally</h3>
+      <div id="cmd-list"></div>
+    </section>
+
+    <footer>
+      Boylenet-Labs Public Showcase Kit &#183; Zero external fonts, zero external links, zero network calls &#183; Content-Security-Policy locked to <code>default-src 'none'</code>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const PEERS = [
+        { id: "boylenet-ecosystem", role: "adapter", mode: "offline_analysis", license: "MIT", schema: "boylenet.ecosystem.capability.v1", summary: "Forthcoming · Pure-stdlib discovery & Draft 2020-12 contract layer" },
+        { id: "boylenet-atlas", role: "topology", mode: "offline_analysis", license: "Apache-2.0", schema: "atlas.v1", summary: "Repo Boylenet-Labs/atlas · Read-only topology probe & 5-tier SHA-256" },
+        { id: "boylenet-grid", role: "power_admission", mode: "simulation_only", license: "Apache-2.0", schema: "grid.policy.1.0.0", summary: "Repo Boylenet-Labs/grid · NEC 80% DAG solver; strictly no live actuation" },
+        { id: "boylenet-bench", role: "benchmark_verifier", mode: "offline_analysis", license: "Apache-2.0", schema: "boylenet-bench/v1", summary: "Repo Boylenet-Labs/bench · Strict JSON, paired stats, drift & OPSEC verifier" },
+        { id: "observatory", role: "public_observatory", mode: "offline_analysis", license: "Apache-2.0", schema: "boylenet.observatory.public_snapshot.v1", summary: "Forthcoming · Delayed >=60s aggregate-only 14-field allowlist" },
+        { id: "triad", role: "workload_runtime", mode: "offline_analysis", license: "Apache-2.0", schema: "triad.v1", summary: "Arrow Lake-S 35 W CPU+iGPU+NPU RAPL study" },
+        { id: "turing", role: "workload_runtime", mode: "offline_analysis", license: "Apache-2.0", schema: "boylenet.turing.v1", summary: "Legacy sm_75 ceilings & 53 verified receipts" },
+        { id: "fabric", role: "workload_runtime", mode: "offline_analysis", license: "Apache-2.0", schema: "fabric.dual_t4_gpu_codec_ab.v1", summary: "Dual-T4 KV codec A/B & 1 Hz replay template" },
+        { id: "multipath", role: "workload_runtime", mode: "offline_analysis", license: "GPL-2.0-only", schema: "boylenet.multipath.physical_active_active.v1", summary: "USB-C xhci_dbc + MPTCP & 0.002 Gbps negative ctrl" }
+      ];
+
+      const SCHEMAS = {
+        "capability": {
+          "$comment": "JSON Schema Draft 2020-12 (offline URN representation; zero external URLs)",
+          "$id": "urn:boylenet-labs:schemas:boylenet.ecosystem.capability.v1",
+          "title": "Boylenet Ecosystem Capability Manifest v1",
+          "description": "Strict standalone capability declaration for independent Boylenet Labs projects. Enforces simulation_only safety flags at contract validation time.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema_version",
+            "project_id",
+            "version",
+            "role",
+            "execution_mode",
+            "side_effects",
+            "consumes_schemas",
+            "produces_schemas",
+            "power_meter_sources",
+            "legacy_adapted",
+            "source_schema",
+            "notes"
+          ],
+          "properties": {
+            "schema_version": {
+              "const": "boylenet.ecosystem.capability.v1"
+            },
+            "project_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$"
+            },
+            "role": {
+              "type": "string",
+              "enum": [
+                "topology",
+                "power_admission",
+                "workload_runtime",
+                "benchmark_verifier",
+                "public_observatory",
+                "adapter"
+              ]
+            },
+            "execution_mode": {
+              "type": "string",
+              "enum": [
+                "simulation_only",
+                "offline_analysis",
+                "live_optional"
+              ]
+            },
+            "side_effects": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "network_egress",
+                "live_hardware_mutation",
+                "subprocess_execution"
+              ],
+              "properties": {
+                "network_egress": {
+                  "type": "boolean"
+                },
+                "live_hardware_mutation": {
+                  "type": "boolean"
+                },
+                "subprocess_execution": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "consumes_schemas": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "uniqueItems": true
+            },
+            "produces_schemas": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "uniqueItems": true
+            },
+            "power_meter_sources": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "rapl_pkg",
+                  "rapl_psys",
+                  "nvml_board",
+                  "wall_ups",
+                  "pdu_outlet",
+                  "redfish_psu",
+                  "external_wall_meter"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "legacy_adapted": {
+              "type": "boolean"
+            },
+            "source_schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 128
+            },
+            "notes": {
+              "type": "string",
+              "maxLength": 512
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "execution_mode": {
+                    "const": "simulation_only"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "side_effects": {
+                    "properties": {
+                      "network_egress": {
+                        "const": false
+                      },
+                      "live_hardware_mutation": {
+                        "const": false
+                      },
+                      "subprocess_execution": {
+                        "const": false
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "project_id": {
+                    "const": "boylenet-grid"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "execution_mode": {
+                    "const": "simulation_only"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "receipt": {
+          "$comment": "JSON Schema Draft 2020-12 (offline URN representation; zero external URLs)",
+          "$id": "urn:boylenet-labs:schemas:boylenet.ecosystem.receipt.v1",
+          "title": "Boylenet Ecosystem Normalized Receipt v1",
+          "description": "Canonical normalized receipt contract across Boylenet Labs projects with explicit power provenance and legacy adaptation markers.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema_version",
+            "receipt_id",
+            "producer",
+            "workload_id",
+            "source_schema",
+            "schema_generation",
+            "legacy_adapted",
+            "status",
+            "synthetic",
+            "execution_mode",
+            "timestamp_utc",
+            "metrics",
+            "power_provenance",
+            "payload_sha256",
+            "notes"
+          ],
+          "properties": {
+            "schema_version": {
+              "const": "boylenet.ecosystem.receipt.v1"
+            },
+            "receipt_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{1,127}$"
+            },
+            "producer": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+            },
+            "workload_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$"
+            },
+            "source_schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "schema_generation": {
+              "type": "string",
+              "enum": [
+                "current_v1",
+                "previous_v0_legacy"
+              ]
+            },
+            "legacy_adapted": {
+              "type": "boolean"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "ok",
+                "degraded",
+                "skipped",
+                "simulated"
+              ]
+            },
+            "synthetic": {
+              "type": "boolean"
+            },
+            "execution_mode": {
+              "type": "string",
+              "enum": [
+                "simulation_only",
+                "offline_analysis",
+                "live_optional"
+              ]
+            },
+            "timestamp_utc": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+            },
+            "metrics": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "number",
+                  "integer",
+                  "string",
+                  "boolean"
+                ]
+              }
+            },
+            "power_provenance": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "meter_source",
+                  "provenance_class",
+                  "includes_wall_overhead",
+                  "power_w",
+                  "energy_j",
+                  "duration_s"
+                ],
+                "properties": {
+                  "meter_source": {
+                    "type": "string",
+                    "enum": [
+                      "rapl_pkg",
+                      "rapl_psys",
+                      "nvml_board",
+                      "wall_ups",
+                      "pdu_outlet",
+                      "redfish_psu",
+                      "external_wall_meter"
+                    ]
+                  },
+                  "provenance_class": {
+                    "type": "string",
+                    "enum": [
+                      "silicon",
+                      "wall"
+                    ]
+                  },
+                  "includes_wall_overhead": {
+                    "type": "boolean"
+                  },
+                  "power_w": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "energy_j": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "duration_s": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  }
+                },
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "meter_source": {
+                          "enum": [
+                            "rapl_pkg",
+                            "rapl_psys",
+                            "nvml_board"
+                          ]
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "provenance_class": {
+                          "const": "silicon"
+                        },
+                        "includes_wall_overhead": {
+                          "const": false
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "meter_source": {
+                          "enum": [
+                            "wall_ups",
+                            "pdu_outlet",
+                            "redfish_psu",
+                            "external_wall_meter"
+                          ]
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "provenance_class": {
+                          "const": "wall"
+                        },
+                        "includes_wall_overhead": {
+                          "const": true
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "payload_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "notes": {
+              "type": "string",
+              "maxLength": 512
+            }
+          }
+        },
+        "snapshot": {
+          "$comment": "JSON Schema Draft 2020-12 (offline URN representation; zero external URLs)",
+          "$id": "urn:boylenet-labs:schemas:boylenet.observatory.public_snapshot.v1",
+          "title": "Boylenet Observatory Public Snapshot v1",
+          "description": "Strict allowlist-only aggregate snapshot contract for delayed one-way static publication. Rejects all extra keys, per-host metrics, identifiers, and non-quantized timestamps.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema_version",
+            "snapshot_id",
+            "published_utc",
+            "data_mode",
+            "min_delay_seconds",
+            "freshness_ttl_seconds",
+            "status",
+            "cluster_utilization_pct",
+            "power_envelope_pct",
+            "aggregate_envelope_w",
+            "active_workloads_count",
+            "aggregate_fabric_gbps",
+            "layer_activity",
+            "snapshot_sha256"
+          ],
+          "properties": {
+            "schema_version": {
+              "const": "boylenet.observatory.public_snapshot.v1",
+              "description": "Exact snapshot contract identifier."
+            },
+            "snapshot_id": {
+              "type": "string",
+              "pattern": "^pub-[0-9]{8}T[0-9]{4}Z-[0-9a-f]{12}$",
+              "description": "Opaque deterministic identifier derived solely from the quantized publication bucket and public aggregate digest prefix."
+            },
+            "published_utc": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:00Z$",
+              "description": "UTC publication timestamp quantized to 60-second buckets (:00Z) to suppress sub-minute timing side-channels."
+            },
+            "data_mode": {
+              "type": "string",
+              "enum": [
+                "SIMULATED",
+                "DELAYED_AGGREGATE"
+              ],
+              "description": "Explicit provenance indicator distinguishing synthetic reference snapshots from delayed real aggregate exports."
+            },
+            "min_delay_seconds": {
+              "type": "integer",
+              "minimum": 60,
+              "maximum": 86400,
+              "description": "Minimum publication delay applied by the delay buffer before emission."
+            },
+            "freshness_ttl_seconds": {
+              "type": "integer",
+              "minimum": 60,
+              "maximum": 300,
+              "description": "Maximum age in seconds after published_utc before clients must transition to STALE (at least one 60-second publication bucket)."
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "ACTIVE",
+                "DEGRADED",
+                "MAINTENANCE"
+              ],
+              "description": "Coarse aggregate availability state."
+            },
+            "cluster_utilization_pct": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Aggregate cluster utilization rounded to whole percent (0-100)."
+            },
+            "power_envelope_pct": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100,
+              "multipleOf": 5,
+              "description": "Aggregate draw quantized to 5% buckets (0-100) of the NEC 80% continuous-load cap to hinder single-sample circuit-capacity recovery."
+            },
+            "aggregate_envelope_w": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 50000,
+              "multipleOf": 250,
+              "description": "Aggregate cluster power envelope quantized to 250 W buckets to reduce power-trace fingerprinting and hinder single-sample circuit-capacity recovery."
+            },
+            "active_workloads_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000,
+              "description": "Integer count of active aggregate workloads only; no job names or identifiers."
+            },
+            "aggregate_fabric_gbps": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000,
+              "description": "Aggregate fabric throughput rounded to 0.1 Gbps (exact decimal-tenth quantization enforced by publisher and verifier using Decimal to avoid IEEE 754 multipleOf: 0.1 validator errors on values such as 0.3, 1.4, and 4.3)."
+            },
+            "layer_activity": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "l1",
+                "l2",
+                "l3",
+                "l4"
+              ],
+              "description": "Coarse availability enum for architectural layers L1-L4 only (l1: hardware acceleration, l2: disaggregated runtime, l3: interconnect and transport, l4: reproducibility and sanitization).",
+              "properties": {
+                "l1": {
+                  "type": "string",
+                  "enum": [
+                    "ACTIVE",
+                    "IDLE",
+                    "DEGRADED",
+                    "OFFLINE"
+                  ]
+                },
+                "l2": {
+                  "type": "string",
+                  "enum": [
+                    "ACTIVE",
+                    "IDLE",
+                    "DEGRADED",
+                    "OFFLINE"
+                  ]
+                },
+                "l3": {
+                  "type": "string",
+                  "enum": [
+                    "ACTIVE",
+                    "IDLE",
+                    "DEGRADED",
+                    "OFFLINE"
+                  ]
+                },
+                "l4": {
+                  "type": "string",
+                  "enum": [
+                    "ACTIVE",
+                    "IDLE",
+                    "DEGRADED",
+                    "OFFLINE"
+                  ]
+                }
+              }
+            },
+            "snapshot_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "Lowercase SHA-256 hex digest of canonical RFC 8785-normalized UTF-8 JSON (whole-valued floats serialized without .0; sorted ASCII keys; compact separators) for all fields except snapshot_sha256."
+            }
+          }
+        }
+      };
+
+      const RECEIPTS = {
+        "triad": {
+          "label": "SYNTHETIC CONTRACT FIXTURE (non-wall Intel RAPL)",
+          "audit": [
+            "Explicitly marked synthetic: true so it can never be mistaken for a live measurement.",
+            "Uses rapl_pkg with provenance_class='silicon' and includes_wall_overhead=false.",
+            "Matches the boylenet-ecosystem demo pipeline contract shape (Arrow Lake-S 35 W class reference).",
+            "payload_sha256 is the verified RFC 8785 canonical SHA-256 digest of this receipt body."
+          ],
+          "data": {
+            "schema_version": "boylenet.ecosystem.receipt.v1",
+            "receipt_id": "triad:triad-arrow-lake-synthetic",
+            "producer": "triad",
+            "workload_id": "triad-arrow-lake-synthetic",
+            "source_schema": "triad.v1",
+            "schema_generation": "current_v1",
+            "legacy_adapted": false,
+            "status": "simulated",
+            "synthetic": true,
+            "execution_mode": "offline_analysis",
+            "timestamp_utc": "2026-12-25T06:00:00Z",
+            "metrics": {
+              "aggregate_embed_sent_per_s": 243.58,
+              "npu_vs_cpu_speedup_ratio": 1.033
+            },
+            "power_provenance": [
+              {
+                "meter_source": "rapl_pkg",
+                "provenance_class": "silicon",
+                "includes_wall_overhead": false,
+                "power_w": 17.2,
+                "energy_j": 550.4,
+                "duration_s": 32.0
+              }
+            ],
+            "payload_sha256": "9a67042f4623d9f6d477d14ed365ba25fe6459841e1c03ed77b9ebc1fc6d1fc4",
+            "notes": "Synthetic fixture demonstrating RAPL non-wall provenance with canonical RFC 8785 digest."
+          }
+        },
+        "grid": {
+          "label": "SYNTHETIC DRY-RUN ADMISSION (simulation_only)",
+          "audit": [
+            "boylenet-grid enforces execution_mode='simulation_only' at schema validation time.",
+            "All three side-effect flags (network_egress, live_hardware_mutation, subprocess_execution) are false.",
+            "Wall UPS provenance carries includes_wall_overhead=true with 1.00x multiplier.",
+            "payload_sha256 is the verified RFC 8785 canonical SHA-256 digest; zero UPS, BMC, or systemd actuation occurs."
+          ],
+          "data": {
+            "schema_version": "boylenet.ecosystem.receipt.v1",
+            "receipt_id": "grid:sim-circuit-a-rust-build",
+            "producer": "boylenet-grid",
+            "workload_id": "job_rust_compile_sim",
+            "source_schema": "grid.policy.1.0.0",
+            "schema_generation": "current_v1",
+            "legacy_adapted": false,
+            "status": "simulated",
+            "synthetic": true,
+            "execution_mode": "simulation_only",
+            "timestamp_utc": "2026-12-25T06:00:00Z",
+            "metrics": {
+              "circuit_id": "circuit_a_15a",
+              "decision": "ALLOW",
+              "effective_cap_w": 1440.0,
+              "projected_w": 980.0
+            },
+            "power_provenance": [
+              {
+                "meter_source": "wall_ups",
+                "provenance_class": "wall",
+                "includes_wall_overhead": true,
+                "power_w": 980.0,
+                "energy_j": null,
+                "duration_s": null
+              }
+            ],
+            "payload_sha256": "c60b718aeb3623f491c4947ea5d10e086c72eed4426d7803c8dbc54f7e368f71",
+            "notes": "Synthetic NEC 80% 15 A (1440 W) dry-run admission with canonical RFC 8785 digest."
+          }
+        },
+        "multipath": {
+          "label": "VERIFIED METADATA REFERENCE (immutable negative control)",
+          "audit": [
+            "Preserves the documented negative control from the Boylenet Labs Publication #2 artifact bundle (boylenet.multipath.physical_active_active.v1).",
+            "Records the pinned source artifact digest (852c5283...) in metrics.source_artifact_sha256 and binds payload_sha256 to this canonical RFC 8785 receipt body.",
+            "Throughput stall (0.002 Gbps) stays archived alongside the 4.4 Gbps USB-C debug-port result.",
+            "Demonstrates honest reporting: regressions and stalls are never dropped from receipts."
+          ],
+          "data": {
+            "schema_version": "boylenet.ecosystem.receipt.v1",
+            "receipt_id": "multipath:blest-negative-control",
+            "producer": "multipath",
+            "workload_id": "physical_usbc_blest_active_active",
+            "source_schema": "boylenet.multipath.physical_active_active.v1",
+            "schema_generation": "current_v1",
+            "legacy_adapted": false,
+            "status": "ok",
+            "synthetic": false,
+            "execution_mode": "offline_analysis",
+            "timestamp_utc": "2026-12-20T13:41:43Z",
+            "metrics": {
+              "immutable_control": true,
+              "observed_stall_gbps": 0.002,
+              "reference_mptcp_combined_gbps": 4.322,
+              "reference_usbc_bidir_gbps": 4.4,
+              "source_artifact_sha256": "852c52839d1f616f8c6cd1414202ab1f18abb305e093a71621229e2314c4a388"
+            },
+            "power_provenance": [],
+            "payload_sha256": "bc3754c6a74888ea8faf4feea8c5047b5a063a11b2c03a727a07dee5cc5eeaa1",
+            "notes": "Source artifact physical_usbc_blest_active_active.json pinned at SHA-256 852c52839d1f616f8c6cd1414202ab1f18abb305e093a71621229e2314c4a388; payload_sha256 binds this canonical receipt."
+          }
+        },
+        "observatory": {
+          "label": "SIMULATED PUBLIC SNAPSHOT (14-field allowlist)",
+          "audit": [
+            "Exact 14 keys with additionalProperties: false at root and layer_activity.",
+            "Explicit data_mode='SIMULATED' prevents confusion with delayed real aggregate exports.",
+            "Coarse bucketing (5% power, 250 W envelope, 0.1 Gbps fabric, :00Z UTC) suppresses fingerprinting.",
+            "Both snapshot_id suffix and snapshot_sha256 are verified RFC 8785 canonical digests of this SIMULATED payload."
+          ],
+          "data": {
+            "schema_version": "boylenet.observatory.public_snapshot.v1",
+            "snapshot_id": "pub-20261225T0600Z-b018c7d1b12c",
+            "published_utc": "2026-12-25T06:00:00Z",
+            "data_mode": "SIMULATED",
+            "min_delay_seconds": 300,
+            "freshness_ttl_seconds": 180,
+            "status": "ACTIVE",
+            "cluster_utilization_pct": 44,
+            "power_envelope_pct": 35,
+            "aggregate_envelope_w": 1000,
+            "active_workloads_count": 6,
+            "aggregate_fabric_gbps": 14.3,
+            "layer_activity": {
+              "l1": "ACTIVE",
+              "l2": "ACTIVE",
+              "l3": "ACTIVE",
+              "l4": "ACTIVE"
+            },
+            "snapshot_sha256": "1024e1612e9c0461d05e9987bbc3ae62125c3f86e348bf2b809f9f17241b42cf"
+          }
+        }
+      };
+
+      const COMMANDS = [
+        "python3 scripts/verify_opsec_gate.py --strict .",
+        "pytest -p no:cacheprovider -q",
+        "ruff check --no-cache .",
+        "mypy --strict --no-incremental --cache-dir /dev/null scripts tests",
+        "sha256sum -c SHA256SUMS.txt"
+      ];
+
+      // Theme toggle
+      const themeBtn = document.getElementById("theme-toggle");
+      themeBtn.addEventListener("click", () => {
+        const root = document.documentElement;
+        const current = root.getAttribute("data-theme");
+        if (current === "dark") {
+          root.setAttribute("data-theme", "light");
+        } else if (current === "light") {
+          root.setAttribute("data-theme", "dark");
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          root.setAttribute("data-theme", prefersDark ? "light" : "dark");
+        }
+      });
+
+      // Tabs
+      document.querySelectorAll("nav.tabs button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-tab");
+          document.querySelectorAll("nav.tabs button").forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          document.querySelectorAll("section.panel").forEach((p) => {
+            p.classList.toggle("active", p.id === "tab-" + target);
+          });
+        });
+      });
+
+      // Tab 1: Standalone vs Integrated
+      let integratedMode = false;
+      const installed = new Set(["boylenet-atlas", "boylenet-grid", "boylenet-bench"]);
+
+      function renderPeers() {
+        const grid = document.getElementById("peer-grid");
+        grid.textContent = "";
+        const records = [];
+        let discoveredCount = 0;
+
+        PEERS.forEach((peer) => {
+          const isPresent = installed.has(peer.id);
+          const item = document.createElement("div");
+          item.className = "peer-item";
+
+          const head = document.createElement("div");
+          head.className = "peer-head";
+
+          const label = document.createElement("label");
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = isPresent;
+          cb.addEventListener("change", () => {
+            if (cb.checked) installed.add(peer.id);
+            else installed.delete(peer.id);
+            renderPeers();
+          });
+          label.appendChild(cb);
+          label.appendChild(document.createTextNode(peer.id));
+
+          const statusBadge = document.createElement("span");
+          let statusText;
+          if (!integratedMode) {
+            statusText = isPresent ? "STANDALONE" : "NOT_INSTALLED";
+            statusBadge.className = isPresent ? "badge green" : "badge";
+          } else {
+            statusText = isPresent ? "DISCOVERED" : "COULD_NOT_LOOK";
+            statusBadge.className = isPresent ? "badge green" : "badge warn";
+            if (isPresent) discoveredCount += 1;
+          }
+          statusBadge.textContent = statusText;
+
+          head.appendChild(label);
+          head.appendChild(statusBadge);
+
+          const meta = document.createElement("div");
+          meta.className = "peer-meta";
+          meta.textContent = peer.license + " · " + peer.summary;
+
+          item.appendChild(head);
+          item.appendChild(meta);
+          grid.appendChild(item);
+
+          records.push({
+            project_id: peer.id,
+            status: statusText,
+            source: integratedMode && isPresent ? "entry_points:boylenet.ecosystem.v1" : "local",
+            execution_mode: peer.mode,
+            schema: isPresent ? peer.schema : null,
+            reason: !isPresent && integratedMode ? "optional peer absent; no mock fabricated" : ""
+          });
+        });
+
+        const summary = document.getElementById("mode-summary");
+        if (!integratedMode) {
+          summary.textContent = installed.size + " / " + PEERS.length + " standalone local";
+        } else {
+          summary.textContent = discoveredCount + " DISCOVERED · " + (PEERS.length - discoveredCount) + " COULD_NOT_LOOK";
+        }
+
+        document.getElementById("discovery-json").textContent = JSON.stringify({
+          mode: integratedMode ? "integrated_discovery" : "standalone_isolated",
+          entry_point_group: integratedMode ? "boylenet.ecosystem.v1" : null,
+          circular_dependencies: 0,
+          synthetic_preview: true,
+          peers: records
+        }, null, 2);
+      }
+
+      document.getElementById("btn-standalone").addEventListener("click", (e) => {
+        integratedMode = false;
+        e.currentTarget.classList.add("active");
+        document.getElementById("btn-integrated").classList.remove("active");
+        renderPeers();
+      });
+      document.getElementById("btn-integrated").addEventListener("click", (e) => {
+        integratedMode = true;
+        e.currentTarget.classList.add("active");
+        document.getElementById("btn-standalone").classList.remove("active");
+        renderPeers();
+      });
+      document.getElementById("btn-select-all").addEventListener("click", () => {
+        PEERS.forEach((p) => installed.add(p.id));
+        renderPeers();
+      });
+      document.getElementById("btn-select-min").addEventListener("click", () => {
+        installed.clear();
+        installed.add("boylenet-atlas");
+        installed.add("boylenet-grid");
+        renderPeers();
+      });
+      renderPeers();
+
+      // Tab 2: Schemas + safety validator
+      function showSchema(key) {
+        document.getElementById("schema-viewer").textContent = JSON.stringify(SCHEMAS[key], null, 2);
+      }
+      document.querySelectorAll("#schema-buttons button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#schema-buttons button").forEach((b) => b.classList.toggle("active", b === btn));
+          showSchema(btn.getAttribute("data-schema"));
+        });
+      });
+      showSchema("capability");
+
+      const CAPABILITY_TEMPLATES = {
+        "boylenet-grid": {
+          "version": "0.1.0",
+          "role": "power_admission",
+          "consumes_schemas": [
+            "atlas.v1",
+            "grid.policy.1.0.0"
+          ],
+          "produces_schemas": [
+            "boylenet.ecosystem.receipt.v1"
+          ],
+          "power_meter_sources": [
+            "wall_ups",
+            "redfish_psu",
+            "rapl_psys",
+            "rapl_pkg",
+            "nvml_board"
+          ],
+          "legacy_adapted": false,
+          "source_schema": "grid.policy.1.0.0",
+          "notes": "Strictly simulation_only dry-run power admission; rejects live broker/enforced hooks."
+        },
+        "boylenet-atlas": {
+          "version": "0.1.0",
+          "role": "topology",
+          "consumes_schemas": [],
+          "produces_schemas": [
+            "atlas.v1",
+            "boylenet.ecosystem.receipt.v1"
+          ],
+          "power_meter_sources": [],
+          "legacy_adapted": false,
+          "source_schema": "atlas.v1",
+          "notes": "Sanitized hardware topology adapter supporting atlas.v1 and legacy v0 node manifests."
+        },
+        "boylenet-bench": {
+          "version": "0.1.0",
+          "role": "benchmark_verifier",
+          "consumes_schemas": [
+            "boylenet-bench/v1",
+            "fabric.dual_t4_gpu_codec_ab.v1",
+            "triad.v1",
+            "netns-asym-bench-v1",
+            "boylenet.multipath.netns_inverted_and_4modes.v1",
+            "boylenet.bd.workload.v1"
+          ],
+          "produces_schemas": [
+            "boylenet.ecosystem.receipt.v1"
+          ],
+          "power_meter_sources": [
+            "rapl_pkg",
+            "rapl_psys",
+            "nvml_board",
+            "wall_ups",
+            "pdu_outlet",
+            "redfish_psu",
+            "external_wall_meter"
+          ],
+          "legacy_adapted": false,
+          "source_schema": "boylenet-bench/v1",
+          "notes": "Validates current v1 and legacy v0 receipts with strict power provenance enforcement."
+        }
+      };
+
+      const GRID_POLICY_PREVIEW_BASE = {
+        "schema_version": "1.0.0",
+        "policy_id": "boylenet_grid_sim_preview",
+        "integrations": {
+          "systemd_broker": {
+            "enabled": false,
+            "control_socket": "/run/boylenet-grid.sock"
+          },
+          "relay_hook": {
+            "enabled": false,
+            "mode": "disabled"
+          }
+        },
+        "defaults": {
+          "nominal_voltage_v": 120.0,
+          "nominal_frequency_hz": 60.0,
+          "continuous_load_factor": 0.8,
+          "fail_closed_mode": "shed_non_critical",
+          "shadow_mode": true,
+          "freshness": {
+            "max_stale_s": 30.0,
+            "max_future_skew_s": 5.0,
+            "stale_event_window_s": 300.0,
+            "stale_event_threshold": 10,
+            "frozen_gauge_window_s": 120.0,
+            "frozen_gauge_delta_w": 60.0
+          },
+          "state_machine": {
+            "enter_warn_dwell_s": 5.0,
+            "enter_shed_dwell_s": 3.0,
+            "enter_critical_dwell_s": 1.0,
+            "exit_dwell_s": 90.0,
+            "recovery_margin_pct": 8.0,
+            "fast_trip_pct_of_trip_limit": 95.0
+          },
+          "stagger": {
+            "max_concurrent_starts": 2,
+            "inrush_window_s": 10.0,
+            "min_start_spacing_s": 5.0,
+            "jitter_max_s": 4.0
+          },
+          "calibration": {
+            "enabled": true,
+            "ewma_fast_alpha": 0.25,
+            "ewma_slow_alpha": 0.02,
+            "ucb_z_score": 1.645,
+            "prior_variance_w2": 900.0,
+            "max_update_delta_w": 150.0,
+            "min_identifiability_cond": 12.0,
+            "reject_thermal_throttled": true
+          }
+        },
+        "circuits": [
+          {
+            "id": "circuit_a_15a",
+            "phase": "single_phase",
+            "rated_amps": 15.0,
+            "nominal_voltage_v": 120.0,
+            "continuous_load_factor": 0.8,
+            "voltage_bounds_v": {
+              "min_plausible_v": 85.0,
+              "max_plausible_v": 135.0,
+              "brownout_derate_v": 108.0
+            },
+            "thresholds_pct": {
+              "warn_pct": 75.0,
+              "shed_pct": 85.0,
+              "critical_pct": 92.0
+            },
+            "unknown_member_policy": "fail_closed_shed",
+            "enabled": true
+          }
+        ],
+        "ups_units": [],
+        "nodes": [
+          {
+            "id": "node_sim_1",
+            "node_class": "cpu_rack_server",
+            "circuit_feeds": [
+              {
+                "circuit_id": "circuit_a_15a",
+                "feed_share": 1.0
+              }
+            ],
+            "psu": {
+              "rated_watts": 350.0,
+              "count": 1,
+              "redundancy": "none",
+              "idle_board_overhead_w": 18.0
+            },
+            "power_domains": {
+              "rapl_pkg_available": true,
+              "rapl_psys_available": false,
+              "gpu_nvml_count": 0,
+              "igpu_available": false,
+              "npu_available": false,
+              "ipmi_dcmi": false,
+              "redfish_power_subsystem": false
+            },
+            "thermal_profile": {
+              "cooling": "active",
+              "warn_temp_c": 75.0,
+              "throttle_onset_c": 85.0,
+              "critical_temp_c": 95.0,
+              "fan_surge_watts": 15.0,
+              "fan_surge_duration_s": 20.0
+            },
+            "tdp_fallback_w": 150.0,
+            "cold_boot_peak_w": 140.0,
+            "cold_boot_duration_s": 20.0,
+            "boot_priority_tier": 0
+          }
+        ],
+        "workload_classes": [
+          {
+            "id": "rust_compile_heavy",
+            "device_kind": "cpu_avx2",
+            "priority_tier": 0,
+            "base_delta_w": 180.0,
+            "peak_inrush_w": 220.0,
+            "inrush_duration_s": 5.0,
+            "preemptible": false,
+            "graceful_drain_timeout_s": 0.0,
+            "checkpoint_supported": false,
+            "lease_ttl_s": 300,
+            "requires_ups_online": false,
+            "allow_on_battery": true,
+            "allow_partial_coverage": true
+          }
+        ],
+        "priority_tiers": [
+          {
+            "tier": 0,
+            "name": "critical_infra",
+            "admit_in_states": [
+              "OK",
+              "WARN",
+              "SHED",
+              "FAIL_CLOSED_UNKNOWN"
+            ],
+            "shed_in_states": [],
+            "drain_order": 0,
+            "hard_kill_after_s": null
+          }
+        ]
+      };
+
+      function evalSafety() {
+        const projectId = document.getElementById("sim-project").value;
+        const execMode = document.getElementById("sim-mode").value;
+        const net = document.getElementById("flag-net").checked;
+        const hw = document.getElementById("flag-hw").checked;
+        const sub = document.getElementById("flag-sub").checked;
+        const broker = document.getElementById("flag-broker").checked;
+        const relay = document.getElementById("flag-relay").checked;
+        const tpl = CAPABILITY_TEMPLATES[projectId];
+
+        const reasons = [];
+        if (projectId === "boylenet-grid" && execMode !== "simulation_only") {
+          reasons.push("boylenet-grid MUST enforce execution_mode='simulation_only'");
+        }
+        if (execMode === "simulation_only" && (net || hw || sub)) {
+          reasons.push("simulation_only forbids network_egress, live_hardware_mutation, and subprocess_execution");
+        }
+        if (projectId === "boylenet-grid" && broker) {
+          reasons.push("boylenet-grid rejects live systemd_broker integration");
+        }
+        if (projectId === "boylenet-grid" && relay) {
+          reasons.push("boylenet-grid rejects relay_hook.mode='enforced'");
+        }
+
+        const verdict = document.getElementById("safety-verdict");
+        if (reasons.length === 0) {
+          verdict.className = "verdict-box pass";
+          verdict.textContent = "PASS: Manifest satisfies boylenet.ecosystem.capability.v1 and simulation_only invariants.";
+        } else {
+          verdict.className = "verdict-box fail";
+          verdict.textContent = "FAIL-CLOSED REJECT: " + reasons.join(" | ");
+        }
+
+        document.getElementById("safety-payload").textContent = JSON.stringify({
+          schema_version: "boylenet.ecosystem.capability.v1",
+          project_id: projectId,
+          version: tpl.version,
+          role: tpl.role,
+          execution_mode: execMode,
+          side_effects: {
+            network_egress: net,
+            live_hardware_mutation: hw,
+            subprocess_execution: sub
+          },
+          consumes_schemas: tpl.consumes_schemas,
+          produces_schemas: tpl.produces_schemas,
+          power_meter_sources: tpl.power_meter_sources,
+          legacy_adapted: tpl.legacy_adapted,
+          source_schema: tpl.source_schema,
+          notes: tpl.notes
+        }, null, 2);
+
+        const policyPreview = JSON.parse(JSON.stringify(GRID_POLICY_PREVIEW_BASE));
+        policyPreview.integrations.systemd_broker.enabled = broker;
+        policyPreview.integrations.relay_hook.mode = relay ? "enforced" : "disabled";
+        document.getElementById("safety-policy-preview").textContent = JSON.stringify(policyPreview, null, 2);
+      }
+
+      ["sim-project", "sim-mode", "flag-net", "flag-hw", "flag-sub", "flag-broker", "flag-relay"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", evalSafety);
+      });
+      evalSafety();
+
+      // Tab 3: Receipts & Provenance Guard
+      let activeReceipt = "triad";
+      function renderReceipt() {
+        const entry = RECEIPTS[activeReceipt];
+        const cloned = JSON.parse(JSON.stringify(entry.data));
+        const fault = document.getElementById("inject-provenance-bug").checked;
+
+        let failedReason = "";
+        if (fault) {
+          if (cloned.power_provenance && cloned.power_provenance.length > 0) {
+            const p = cloned.power_provenance[0];
+            if (p.provenance_class === "silicon") {
+              p.includes_wall_overhead = true;
+              failedReason = "REJECTED: silicon meter '" + p.meter_source + "' must have includes_wall_overhead=false.";
+            } else {
+              failedReason = "NOTE: selected receipt uses '" + p.meter_source + "' (wall meter). Switch to 'triad' to trigger silicon mismatch fault.";
+            }
+          } else {
+            failedReason = "NOTE: selected artifact has no silicon power_provenance entry. Switch to 'triad' to trigger mismatch fault.";
+          }
+        }
+
+        const verdict = document.getElementById("receipt-verdict");
+        if (failedReason.startsWith("REJECTED")) {
+          verdict.className = "verdict-box fail";
+          verdict.textContent = failedReason;
+        } else {
+          verdict.className = "verdict-box pass";
+          verdict.textContent = "VALID · " + entry.label + (failedReason ? " · " + failedReason : "");
+        }
+
+        document.getElementById("receipt-json").textContent = JSON.stringify(cloned, null, 2);
+
+        const notesEl = document.getElementById("receipt-notes");
+        notesEl.textContent = "";
+        const ul = document.createElement("ul");
+        ul.style.margin = "0";
+        ul.style.paddingLeft = "18px";
+        entry.audit.forEach((line) => {
+          const li = document.createElement("li");
+          li.style.marginBottom = "8px";
+          li.textContent = line;
+          ul.appendChild(li);
+        });
+        notesEl.appendChild(ul);
+      }
+
+      document.querySelectorAll("#receipt-buttons button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeReceipt = btn.getAttribute("data-receipt");
+          document.querySelectorAll("#receipt-buttons button").forEach((b) => b.classList.toggle("active", b === btn));
+          renderReceipt();
+        });
+      });
+      document.getElementById("inject-provenance-bug").addEventListener("change", renderReceipt);
+      renderReceipt();
+
+      // Tab 4: CLI copy rows
+      const cmdList = document.getElementById("cmd-list");
+      COMMANDS.forEach((cmd) => {
+        const row = document.createElement("div");
+        row.className = "cmd-row";
+        const span = document.createElement("span");
+        span.textContent = cmd;
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.textContent = "Copy";
+        copyBtn.style.padding = "4px 10px";
+        copyBtn.style.fontSize = "0.75rem";
+        copyBtn.addEventListener("click", () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(cmd).then(() => {
+              copyBtn.textContent = "Copied";
+              setTimeout(() => { copyBtn.textContent = "Copy"; }, 1200);
+            }).catch(() => {
+              copyBtn.textContent = "Select text";
+            });
+          } else {
+            copyBtn.textContent = "Select text";
+          }
+        });
+        row.appendChild(span);
+        row.appendChild(copyBtn);
+        cmdList.appendChild(row);
+      });
+    }());
+  </script>
+</body>
+</html>
