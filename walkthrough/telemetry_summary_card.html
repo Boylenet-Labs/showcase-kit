@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none';" />
+  <title>Boylenet-Labs E35 + Outrigger Verified Telemetry Summary Card</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --ink: #0f172a;
+      --ink-sec: #334155;
+      --muted: #64748b;
+      --blue: #0284c7;
+      --blue-bg: #e0f2fe;
+      --green: #047857;
+      --green-bg: #d1fae5;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --code-bg: #0f172a;
+      --code-ink: #e2e8f0;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-alt: #0f172a;
+        --border: #334155;
+        --ink: #f1f5f9;
+        --ink-sec: #cbd5e1;
+        --muted: #94a3b8;
+        --blue: #38bdf8;
+        --blue-bg: #0c4a6e;
+        --green: #34d399;
+        --green-bg: #064e3b;
+        --warn: #fbbf24;
+        --warn-bg: #451a03;
+        --red: #f87171;
+        --red-bg: #450a0a;
+        --code-bg: #020617;
+        --code-ink: #e2e8f0;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #0f172a;
+      --border: #334155;
+      --ink: #f1f5f9;
+      --ink-sec: #cbd5e1;
+      --muted: #94a3b8;
+      --blue: #38bdf8;
+      --blue-bg: #0c4a6e;
+      --green: #34d399;
+      --green-bg: #064e3b;
+      --warn: #fbbf24;
+      --warn-bg: #451a03;
+      --red: #f87171;
+      --red-bg: #450a0a;
+      --code-bg: #020617;
+      --code-ink: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    .shell { max-width: 1180px; margin: 0 auto; padding: 24px 20px 48px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 14px; padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0; font-size: 1.45rem; }
+    h2 { margin: 4px 0 6px; font-size: 1.15rem; }
+    h3 { margin: 0 0 8px; font-size: 0.96rem; }
+    h4 { margin: 12px 0 6px; font-size: 0.88rem; color: var(--muted); }
+    code { font-family: var(--mono); font-size: 0.86em; }
+    .eyebrow {
+      margin: 0; font-size: 0.8rem; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .subline { margin: 0; font-size: 0.88rem; color: var(--ink-sec); }
+    .muted-note { font-size: 0.84rem; color: var(--muted); margin: 10px 0 0; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 600; font-family: var(--mono);
+    }
+    .badge.ok { background: var(--green-bg); color: var(--green); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); }
+    .badge.bad { background: var(--red-bg); color: var(--red); }
+    .badge.blue { background: var(--blue-bg); color: var(--blue); }
+    .badge.neutral {
+      background: var(--surface-alt); color: var(--ink-sec); border: 1px solid var(--border);
+    }
+    .global-banner {
+      margin: 16px 0; padding: 12px 14px; border-radius: 8px;
+      border: 1px solid var(--warn); background: var(--warn-bg); color: var(--ink);
+      font-size: 0.9rem;
+    }
+    .card {
+      margin-top: 20px; padding: 18px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .card-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: flex-start; gap: 12px; margin-bottom: 14px;
+    }
+    .controls-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      margin: 12px 0; padding: 10px; border-radius: 8px; background: var(--surface-alt);
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    button.pill {
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      padding: 5px 11px; border-radius: 999px; cursor: pointer;
+      font-size: 0.82rem; font-weight: 600;
+    }
+    button.pill.active { background: var(--blue); color: #ffffff; border-color: var(--blue); }
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--surface-alt); font-weight: 700; white-space: nowrap; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); }
+    .num-ok { color: var(--green); }
+    .num-bad { color: var(--red); }
+    .split-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px; margin-top: 14px;
+    }
+    .panel-box {
+      padding: 12px 14px; border-radius: 8px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+    }
+    .caveat-box { border-left: 4px solid var(--warn); }
+    .panel-box ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.86rem; }
+    .panel-box li { margin-bottom: 5px; }
+    .pipeline-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px; margin: 12px 0;
+    }
+    .stage-box {
+      padding: 12px; border-radius: 8px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+    }
+    .stage-num {
+      display: block; font-size: 0.74rem; text-transform: uppercase;
+      color: var(--muted); font-weight: 700; margin-bottom: 4px;
+    }
+    .stage-box p { margin: 6px 0 0; font-size: 0.82rem; color: var(--ink-sec); }
+    .chart-wrap { margin: 10px 0; overflow-x: auto; }
+    .chart-svg { width: 100%; max-width: 760px; height: auto; display: block; }
+    .chart-bg { fill: var(--surface-alt); stroke: var(--border); stroke-width: 1; }
+    .parity-line { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .bar-raw { fill: var(--blue); opacity: 0.85; }
+    .bar-raw-inflated {
+      fill: var(--warn); stroke: var(--red); stroke-width: 1.5; stroke-dasharray: 3 2;
+    }
+    .bar-clk { fill: var(--green); }
+    .bar-clk-reg { fill: var(--red); }
+    .chart-row-label {
+      fill: var(--ink); font-size: 12px; font-weight: 700; font-family: var(--mono);
+    }
+    .chart-val-label { fill: var(--ink-sec); font-size: 11px; font-family: var(--mono); }
+    .chart-axis-label { fill: var(--muted); font-size: 11px; font-family: var(--mono); }
+    .chart-legend-raw { fill: var(--blue); font-size: 11px; font-weight: 600; }
+    .chart-legend-clk { fill: var(--green); font-size: 11px; font-weight: 600; }
+    .hidden { display: none !important; }
+    .col-dim { opacity: 0.35; }
+    pre.bundle-pre {
+      background: var(--code-bg); color: var(--code-ink); padding: 14px;
+      border-radius: 8px; overflow-x: auto; font-size: 0.8rem; max-height: 360px;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">Boylenet-Labs Offline Telemetry Summary Card</p>
+        <h1>Boylenet-Labs E35 + Outrigger Verified Telemetry Summary Card</h1>
+        <p class="subline">
+          Bundle SHA-256: <code>c2b2eae4c4bf46b874c0bfe745fe509054c4ea6e80ec0449d051eadb8e102cc2</code> &middot;
+          Receipts: <strong>2</strong>
+        </p>
+      </div>
+      <div class="badge-row">
+        <span class="badge ok">ZERO-NETWORK</span>
+        <span class="badge ok">EXTERNAL REFS: 0</span>
+        <span class="badge ok">OPSEC: 0 LEAKS</span>
+        <button type="button" class="pill" id="theme-toggle">Toggle Theme</button>
+      </div>
+    </header>
+
+    <div class="global-banner warn"><strong>Synthetic Fixture Disclosure:</strong> One or more receipts in this card are marked <code>synthetic: true</code> for offline schema and round-trip verification. Do not cite synthetic fixtures as live hardware measurements.</div>
+
+    <main>
+      
+    <section class="card e35-card" data-e35-section="0">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow">
+            Hardware Benchmark Receipt &middot; <code>boylenet.silicon.e35.magic_int8_2xocc_32k_ablation.v1</code>
+          </p>
+          <h2>silicon-e35-sm75-32k-synthetic-fixture</h2>
+          <p class="subline">
+            GPU: <strong>NVIDIA Tesla T4 (Synthetic Reference)</strong> (<code>sm_75</code>) &middot;
+            Arch: <code>Llama-3-8B-layer-32K-ctx</code> (seq=32768) &middot;
+            Digest: <code>fcd0a39521ef</code>
+          </p>
+        </div>
+        <div class="badge-row">
+          <span class="badge warn">SYNTHETIC FIXTURE (NOT LIVE SILICON)</span>
+          <span class="badge warn">NON-CONSERVATIVE BOOST ROW DETECTED</span>
+          <span class="badge bad">REGRESSION ROW (&lt; 1.0x) DISCLOSED</span>
+          <span class="badge blue">watt_credit=0.0 W</span>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="btn-group" role="group" aria-label="Speedup metric focus">
+          <button type="button" class="pill active" id="e35-0-mode-both"
+            data-e35-mode="0" data-mode="both">Raw + Clock-Adjusted</button>
+          <button type="button" class="pill" id="e35-0-mode-clk"
+            data-e35-mode="0" data-mode="clk">Clock-Adjusted Primary</button>
+          <button type="button" class="pill" id="e35-0-mode-raw"
+            data-e35-mode="0" data-mode="raw">Raw Only</button>
+        </div>
+        <div class="btn-group" role="group" aria-label="Table scope">
+          <button type="button" class="pill active" id="e35-0-table-full"
+            data-e35-table="0" data-table="full">Full 32K Layer</button>
+          <button type="button" class="pill" id="e35-0-table-attn"
+            data-e35-table="0" data-table="attn">Attention-Only Ablation</button>
+        </div>
+        <div class="btn-group" role="group" aria-label="Draft batch filter">
+          <button type="button" class="pill active" data-e35-card="0" data-m-filter="all">All M</button><button type="button" class="pill" data-e35-card="0" data-m-filter="1">M=1</button><button type="button" class="pill" data-e35-card="0" data-m-filter="2">M=2</button><button type="button" class="pill" data-e35-card="0" data-m-filter="4">M=4</button><button type="button" class="pill" data-e35-card="0" data-m-filter="8">M=8</button><button type="button" class="pill" data-e35-card="0" data-m-filter="16">M=16</button>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <svg viewBox="0 0 760 334" role="img" aria-label="Raw versus clock-adjusted speedup comparison chart" class="chart-svg">
+<rect x="92" y="28" width="558" height="274" rx="6" class="chart-bg"/>
+<line x1="213.3" y1="24" x2="213.3" y2="310" class="parity-line"/>
+<text x="213.3" y="20" text-anchor="middle" class="chart-axis-label">1.0x parity</text>
+<text x="92" y="18" class="chart-legend-raw">Raw Speedup (dashed border if boost-inflated)</text>
+<text x="450" y="18" class="chart-legend-clk">Clock-Adjusted Speedup (red if &lt; 1.0x)</text>
+<text x="80" y="62" text-anchor="end" class="chart-row-label">M = 1</text>
+<rect x="92" y="42" width="485.2" height="15" rx="3" class="bar-raw"/>
+<text x="583.2" y="54" class="chart-val-label">4.00x raw</text>
+<rect x="92" y="61" width="485.2" height="15" rx="3" class="bar-clk"/>
+<text x="583.2" y="73" class="chart-val-label">4.00x clk-adj</text>
+<text x="80" y="116" text-anchor="end" class="chart-row-label">M = 2</text>
+<rect x="92" y="96" width="323.9" height="15" rx="3" class="bar-raw"/>
+<text x="421.9" y="108" class="chart-val-label">2.67x raw</text>
+<rect x="92" y="115" width="323.9" height="15" rx="3" class="bar-clk"/>
+<text x="421.9" y="127" class="chart-val-label">2.67x clk-adj</text>
+<text x="80" y="170" text-anchor="end" class="chart-row-label">M = 4</text>
+<rect x="92" y="150" width="242.6" height="15" rx="3" class="bar-raw-inflated"/>
+<text x="340.6" y="162" class="chart-val-label">2.00x raw</text>
+<rect x="92" y="169" width="218.0" height="15" rx="3" class="bar-clk"/>
+<text x="316.0" y="181" class="chart-val-label">1.80x clk-adj</text>
+<text x="80" y="224" text-anchor="end" class="chart-row-label">M = 8</text>
+<rect x="92" y="204" width="171.1" height="15" rx="3" class="bar-raw"/>
+<text x="269.1" y="216" class="chart-val-label">1.41x raw</text>
+<rect x="92" y="223" width="171.1" height="15" rx="3" class="bar-clk"/>
+<text x="269.1" y="235" class="chart-val-label">1.41x clk-adj</text>
+<text x="80" y="278" text-anchor="end" class="chart-row-label">M = 16</text>
+<rect x="92" y="258" width="115.4" height="15" rx="3" class="bar-raw"/>
+<text x="213.4" y="270" class="chart-val-label">0.95x raw</text>
+<rect x="92" y="277" width="115.4" height="15" rx="3" class="bar-clk-reg"/>
+<text x="213.4" y="289" class="chart-val-label">0.95x clk-adj</text>
+</svg>
+      </div>
+
+      <div class="table-wrap" id="e35-0-wrap-full">
+        <table>
+          <thead>
+            <tr>
+              <th>M</th>
+              <th>Active Kernels</th>
+              <th class="num">Eager (ms)</th>
+              <th class="num">Unified (ms)</th>
+              <th class="num col-raw">Raw Speedup</th>
+              <th class="num col-clk">Clock-Adj Speedup</th>
+              <th class="num">SM MHz (E/U)</th>
+              <th>Clock Guard</th>
+              <th class="num">32L tok/s*</th>
+              <th class="num">NVML mJ/tok &Delta;*</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-e35-row="0" data-table="full" data-m="1"><td><strong>1</strong></td><td><code>E28_LDG128_SIMT</code><br/><small><code>E17_SPLITK_SIMT_M1</code></small></td><td class="num">4.6200</td><td class="num">1.1550</td><td class="num col-raw">4.0000x</td><td class="num col-clk num-ok"><strong>4.0000x</strong></td><td class="num">1110.0 / 1110.0</td><td><span class="badge ok">conservative</span></td><td class="num">27.06</td><td class="num">-76.68%</td></tr><tr data-e35-row="0" data-table="full" data-m="2"><td><strong>2</strong></td><td><code>E29_WMMA_TC_SK2</code><br/><small><code>E35_CUDA_0X6400_INT8_WMMA_2XOCC</code></small></td><td class="num">4.9400</td><td class="num">1.8500</td><td class="num col-raw">2.6703x</td><td class="num col-clk num-ok"><strong>2.6703x</strong></td><td class="num">1110.0 / 1110.0</td><td><span class="badge ok">conservative</span></td><td class="num">33.78</td><td class="num">-64.36%</td></tr><tr data-e35-row="0" data-table="full" data-m="4"><td><strong>4</strong></td><td><code>E29_WMMA_TC_SK2</code><br/><small><code>E35_CUDA_0X6400_INT8_WMMA_2XOCC</code></small></td><td class="num">5.4600</td><td class="num">2.7300</td><td class="num col-raw">2.0000x</td><td class="num col-clk num-ok"><strong>1.7975x</strong></td><td class="num">1065.0 / 1185.0</td><td><span class="badge warn">boost-inflated</span></td><td class="num">45.79</td><td class="num">-49.01%</td></tr><tr data-e35-row="0" data-table="full" data-m="8"><td><strong>8</strong></td><td><code>E29_WMMA_TC_SK2</code><br/><small><code>E35_CUDA_0X6400_INT8_WMMA_2XOCC</code></small></td><td class="num">6.3200</td><td class="num">4.4800</td><td class="num col-raw">1.4107x</td><td class="num col-clk num-ok"><strong>1.4107x</strong></td><td class="num">1080.0 / 1080.0</td><td><span class="badge ok">conservative</span></td><td class="num">55.80</td><td class="num">-28.27%</td></tr><tr data-e35-row="0" data-table="full" data-m="16"><td><strong>16</strong></td><td><code>E29_WMMA_TC_SK2</code><br/><small><code>E35_CUDA_0X6400_INT8_WMMA_2XOCC</code></small></td><td class="num">7.8000</td><td class="num">8.2000</td><td class="num col-raw">0.9512x</td><td class="num col-clk num-bad"><strong>0.9512x</strong></td><td class="num">1050.0 / 1050.0</td><td><span class="badge ok">conservative</span></td><td class="num">60.98</td><td class="num">+6.05%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap hidden" id="e35-0-wrap-attn">
+        <table>
+          <thead>
+            <tr>
+              <th>M</th>
+              <th>Attention Kernel</th>
+              <th class="num">SDPA FP16 (ms)</th>
+              <th class="num">INT8 KV (ms)</th>
+              <th class="num col-raw">Raw Speedup</th>
+              <th class="num col-clk">Clock-Adj Speedup</th>
+              <th class="num">SM MHz (S/O)</th>
+              <th>Clock Guard</th>
+              <th class="num">Eff. KV BW</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-e35-row="0" data-table="attn" data-m="1"><td><strong>1</strong></td><td><code>E17_SPLITK_SIMT_M1</code></td><td class="num">1.8200</td><td class="num">0.3400</td><td class="num col-raw">5.3529x</td><td class="num col-clk num-ok"><strong>5.3529x</strong></td><td class="num">1110.0 / 1110.0</td><td><span class="badge ok">conservative</span></td><td class="num">198.40 GB/s</td></tr><tr data-e35-row="0" data-table="attn" data-m="2"><td><strong>2</strong></td><td><code>E35_CUDA_0X6400_INT8_WMMA_2XOCC</code></td><td class="num">1.9400</td><td class="num">0.6200</td><td class="num col-raw">3.1290x</td><td class="num col-clk num-ok"><strong>3.1290x</strong></td><td class="num">1125.0 / 1125.0</td><td><span class="badge ok">conservative</span></td><td class="num">108.60 GB/s</td></tr><tr data-e35-row="0" data-table="attn" data-m="4"><td><strong>4</strong></td><td><code>E35_CUDA_0X6400_INT8_WMMA_2XOCC</code></td><td class="num">2.1800</td><td class="num">1.0900</td><td class="num col-raw">2.0000x</td><td class="num col-clk num-ok"><strong>1.7778x</strong></td><td class="num">1080.0 / 1215.0</td><td><span class="badge warn">boost-inflated</span></td><td class="num">61.90 GB/s</td></tr><tr data-e35-row="0" data-table="attn" data-m="8"><td><strong>8</strong></td><td><code>E35_CUDA_0X6400_INT8_WMMA_2XOCC</code></td><td class="num">2.6400</td><td class="num">2.3800</td><td class="num col-raw">1.1092x</td><td class="num col-clk num-ok"><strong>1.1092x</strong></td><td class="num">1095.0 / 1095.0</td><td><span class="badge ok">conservative</span></td><td class="num">56.70 GB/s</td></tr><tr data-e35-row="0" data-table="attn" data-m="16"><td><strong>16</strong></td><td><code>E35_CUDA_0X6400_INT8_WMMA_2XOCC</code></td><td class="num">3.4200</td><td class="num">3.8500</td><td class="num col-raw">0.8883x</td><td class="num col-clk num-bad"><strong>0.8883x</strong></td><td class="num">1065.0 / 1065.0</td><td><span class="badge ok">conservative</span></td><td class="num">70.10 GB/s</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel-box caveat-box">
+          <h3>Enforced Receipt Caveats</h3>
+          <ul><li>Synthetic fixture (synthetic=true, simulation_only=true) for offline schema and card verification; not measured silicon telemetry.</li><li>SM boost clock divergence at M=4 (+120 MHz unified vs eager) inflates raw speedup; clock-adjusted speedup is the conservative primary metric.</li><li>NVML board wattage reports silicon board power only (includes_wall_overhead=false) and excludes AC/PSU wall losses.</li><li>32L throughput and mJ/tok figures are single-layer projections extrapolated to 32 transformer layers.</li><li>M=16 exhibits a clock-adjusted slowdown (&lt; 1.0x regression) relative to eager FP16 baseline and is retained without omission.</li></ul>
+          <h4>Automated Audit Flags</h4><ul><li><span class="badge warn">non_conservative_clock</span> M=4 candidate clock 1215.0 MHz exceeded baseline 1080.0 MHz (+12.50% boost); cite clock_adj_speedup_x=1.7778x over raw 2.0000x</li><li><span class="badge warn">clock_adjusted_regression</span> M=16 attention-only clock-adjusted regression (0.8883x &lt; 1.0x)</li><li><span class="badge warn">non_conservative_clock</span> M=4 full-layer unified clock 1185.0 MHz exceeded eager 1065.0 MHz (+11.27% boost); report clock_adj_speedup_x=1.7975x</li><li><span class="badge warn">clock_adjusted_regression</span> M=16 full-layer clock-adjusted regression (0.9512x &lt; 1.0x)</li><li><span class="badge warn">synthetic_or_simulated_receipt</span> Receipt is synthetic/simulated and must never be cited as live silicon measurement</li></ul>
+        </div>
+        <div class="panel-box">
+          <h3>Positive Controls &amp; Silicon Provenance</h3>
+          <ul><li><code>cuda_mshared_attn_m16_cos</code>: <strong>0.999284</strong></li><li><code>cuda_mshared_attn_m16_max_abs_err</code>: <strong>0.004920</strong></li><li><code>cuda_mshared_attn_m2_cos</code>: <strong>0.999412</strong></li><li><code>cuda_mshared_attn_m2_max_abs_err</code>: <strong>0.004180</strong></li></ul>
+          <p class="muted-note">
+            NVML board telemetry reports silicon board power only
+            (<code>includes_wall_overhead=false</code>).
+            32L throughput and energy are single-layer extrapolations.
+          </p>
+        </div>
+      </div>
+    </section>
+    
+    <section class="card outrigger-card" data-outrigger-section="1">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow">
+            Outrigger Fork-and-Validate Round-Trip &middot; <code>boylenet.outrigger.receipt/1</code>
+          </p>
+          <h2>outrigger-roundtrip-demo-01 &mdash; <code>Boylenet-Labs/showcase-kit</code></h2>
+          <p class="subline">
+            Source: <code>local-mirror:Boylenet-Labs/showcase-kit</code> &middot;
+            Lease Epoch: <strong>1</strong> &middot;
+            Seal: <code>15766a9dd476</code>
+          </p>
+        </div>
+        <div class="badge-row">
+          <span class="badge ok">VERDICT: PASS</span>
+          <span class="badge warn">SYNTHETIC ROUND-TRIP FIXTURE</span>
+          <span class="badge ok">external_references = 0</span>
+          <span class="badge ok">OPSEC: 0 leaks</span>
+        </div>
+      </div>
+
+      <div class="pipeline-grid">
+        <div class="stage-box">
+          <span class="stage-num">Stage 1 &middot; Fork &amp; Pin</span>
+          <strong>Base &rarr; Candidate</strong>
+          <p>
+            <code>ba96ecf3713d</code> &rarr;
+            <code>39b1c6c4a0d5</code>
+          </p>
+        </div>
+        <div class="stage-box">
+          <span class="stage-num">Stage 2 &middot; Diff-First Gate</span>
+          <strong>CLEAN (0 violations)</strong>
+          <p>Tree: <code>75da7f4a54d1</code> &middot; Diff: <code>17643f451021</code></p>
+        </div>
+        <div class="stage-box">
+          <span class="stage-num">Stage 3 &middot; Isolated Sandbox</span>
+          <strong>bwrap / unshare-net</strong>
+          <p>2 acceptance run(s) &middot; 5 stripped env key(s)</p>
+        </div>
+        <div class="stage-box">
+          <span class="stage-num">Stage 4 &middot; Canonical Seal</span>
+          <strong>RFC 8785 SHA-256</strong>
+          <p>
+            CPU: 1.18s &middot;
+            Saved: 17.32s
+            (caller-estimate)
+          </p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="btn-group" role="group" aria-label="Outrigger detail tabs">
+          <button type="button" class="pill active" data-out-tab="1"
+            data-panel="tests">Acceptance Tests (2)</button>
+          <button type="button" class="pill" data-out-tab="1"
+            data-panel="paths">Changed Paths (3)</button>
+          <button type="button" class="pill" data-out-tab="1"
+            data-panel="sandbox">Sandbox &amp; Provenance</button>
+        </div>
+      </div>
+
+      <div class="table-wrap" id="out-1-panel-tests">
+        <table>
+          <thead>
+            <tr>
+              <th>Command</th>
+              <th class="num">Result</th>
+              <th class="num">Elapsed</th>
+              <th>Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>python3 -B -m pytest -p no:cacheprovider -q</code></td><td class="num"><span class="badge ok">exit 0</span></td><td class="num">0.940 s</td><td>108 passed in isolated unshare-net bwrap sandbox</td></tr><tr><td><code>python3 -B scripts/verify_opsec_gate.py --strict .</code></td><td class="num"><span class="badge ok">exit 0</span></td><td class="num">0.120 s</td><td>OPSEC_GATE PASS: 0 findings</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel-box hidden" id="out-1-panel-paths">
+        <h3>Changed Paths Inspected Before Checkout</h3>
+        <ul><li><code>src/boylenet_showcase/validator.py</code></li><li><code>src/boylenet_showcase/card_generator.py</code></li><li><code>tests/test_receipt_validator_and_cards.py</code></li></ul>
+      </div>
+
+      <div class="panel-box hidden" id="out-1-panel-sandbox">
+        <h3>Stripped Sandbox Environment &amp; Provenance</h3>
+        <div class="badge-row"><span class="badge neutral">HOME</span><span class="badge neutral">LC_ALL</span><span class="badge neutral">PATH</span><span class="badge neutral">PYTHONDONTWRITEBYTECODE</span><span class="badge neutral">TMPDIR</span></div>
+        <p class="muted-note">
+          Acceptance tests SHA-256: <code>d40da1a919bdfdbafdc88c3e0f56fb6c2638008256c81a5c694c707b5c75c3c9</code><br/>
+          Reason: diff inspection clean and all isolated acceptance checks exited 0
+        </p>
+        <h4>Explicit Caveats</h4><ul><li>Synthetic Outrigger fork-and-validate round-trip fixture (synthetic=true) for offline card verification.</li><li>CPU savings estimate uses caller-estimate basis and is not a measured wall-energy reduction.</li></ul>
+      </div>
+    </section>
+    
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Round-Trip Embedded Canonical Bundle</p>
+            <h2>Verifiable Payload Inspector</h2>
+          </div>
+          <button type="button" class="pill" id="toggle-raw-bundle">
+            Show Canonical Bundle JSON
+          </button>
+        </div>
+        <pre class="bundle-pre hidden" id="raw-bundle-view"></pre>
+      </section>
+    </main>
+  </div>
+
+  <script id="boylenet-telemetry-bundle" type="application/json">
+{
+  "bundle_sha256": "c2b2eae4c4bf46b874c0bfe745fe509054c4ea6e80ec0449d051eadb8e102cc2",
+  "contains_synthetic": true,
+  "external_references": 0,
+  "generated_mode": "offline_zero_network",
+  "opsec_findings": 0,
+  "receipts": [
+    {
+      "attn_only_ablation": [
+        {
+          "M_draft_tokens": 1,
+          "attn_kernel": "E17_SPLITK_SIMT_M1",
+          "clock_adj_speedup_x": 5.3529,
+          "eff_kv_bw_gb_s": 198.4,
+          "ours_int8kv_ms": 0.34,
+          "ours_sm_mhz": 1110.0,
+          "raw_speedup_x": 5.3529,
+          "sdpa_fp16_ms": 1.82,
+          "sdpa_sm_mhz": 1110.0
+        },
+        {
+          "M_draft_tokens": 2,
+          "attn_kernel": "E35_CUDA_0X6400_INT8_WMMA_2XOCC",
+          "clock_adj_speedup_x": 3.129,
+          "eff_kv_bw_gb_s": 108.6,
+          "ours_int8kv_ms": 0.62,
+          "ours_sm_mhz": 1125.0,
+          "raw_speedup_x": 3.129,
+          "sdpa_fp16_ms": 1.94,
+          "sdpa_sm_mhz": 1125.0
+        },
+        {
+          "M_draft_tokens": 4,
+          "attn_kernel": "E35_CUDA_0X6400_INT8_WMMA_2XOCC",
+          "clock_adj_speedup_x": 1.7778,
+          "eff_kv_bw_gb_s": 61.9,
+          "ours_int8kv_ms": 1.09,
+          "ours_sm_mhz": 1215.0,
+          "raw_speedup_x": 2.0,
+          "sdpa_fp16_ms": 2.18,
+          "sdpa_sm_mhz": 1080.0
+        },
+        {
+          "M_draft_tokens": 8,
+          "attn_kernel": "E35_CUDA_0X6400_INT8_WMMA_2XOCC",
+          "clock_adj_speedup_x": 1.1092,
+          "eff_kv_bw_gb_s": 56.7,
+          "ours_int8kv_ms": 2.38,
+          "ours_sm_mhz": 1095.0,
+          "raw_speedup_x": 1.1092,
+          "sdpa_fp16_ms": 2.64,
+          "sdpa_sm_mhz": 1095.0
+        },
+        {
+          "M_draft_tokens": 16,
+          "attn_kernel": "E35_CUDA_0X6400_INT8_WMMA_2XOCC",
+          "clock_adj_speedup_x": 0.8883,
+          "eff_kv_bw_gb_s": 70.1,
+          "ours_int8kv_ms": 3.85,
+          "ours_sm_mhz": 1065.0,
+          "raw_speedup_x": 0.8883,
+          "sdpa_fp16_ms": 3.42,
+          "sdpa_sm_mhz": 1065.0
+        }
+      ],
+      "caveats": [
+        "Synthetic fixture (synthetic=true, simulation_only=true) for offline schema and card verification; not measured silicon telemetry.",
+        "SM boost clock divergence at M=4 (+120 MHz unified vs eager) inflates raw speedup; clock-adjusted speedup is the conservative primary metric.",
+        "NVML board wattage reports silicon board power only (includes_wall_overhead=false) and excludes AC/PSU wall losses.",
+        "32L throughput and mJ/tok figures are single-layer projections extrapolated to 32 transformer layers.",
+        "M=16 exhibits a clock-adjusted slowdown (\u003c 1.0x regression) relative to eager FP16 baseline and is retained without omission."
+      ],
+      "executed_utc": "2026-12-25T12:00:00Z",
+      "experiment_id": "silicon-e35-sm75-32k-synthetic-fixture",
+      "fleet_watt_credit_w": 0.0,
+      "full_layer_results": [
+        {
+          "M_draft_tokens": 1,
+          "active_attn_kernel": "E17_SPLITK_SIMT_M1",
+          "active_linear_kernel": "E28_LDG128_SIMT",
+          "clock_adj_speedup_x": 4.0,
+          "clock_conservative": true,
+          "eager_32L_tok_s": 6.76,
+          "eager_avg_w": 62.4,
+          "eager_layer_ms": 4.62,
+          "eager_mj_per_tok_32L": 9225.22,
+          "eager_sm_mhz_avg": 1110.0,
+          "energy_delta_pct": -76.68,
+          "raw_speedup_x": 4.0,
+          "seq_len": 32768,
+          "unified_32L_tok_s": 27.06,
+          "unified_avg_w": 58.2,
+          "unified_layer_ms": 1.155,
+          "unified_mj_per_tok_32L": 2151.07,
+          "unified_sm_mhz_avg": 1110.0
+        },
+        {
+          "M_draft_tokens": 2,
+          "active_attn_kernel": "E35_CUDA_0X6400_INT8_WMMA_2XOCC",
+          "active_linear_kernel": "E29_WMMA_TC_SK2",
+          "clock_adj_speedup_x": 2.6703,
+          "clock_conservative": true,
+          "eager_32L_tok_s": 12.65,
+          "eager_avg_w": 64.1,
+          "eager_layer_ms": 4.94,
+          "eager_mj_per_tok_32L": 5066.46,
+          "eager_sm_mhz_avg": 1110.0,
+          "energy_delta_pct": -64.36,
+          "raw_speedup_x": 2.6703,
+          "seq_len": 32768,
+          "unified_32L_tok_s": 33.78,
+          "unified_avg_w": 61.0,
+          "unified_layer_ms": 1.85,
+          "unified_mj_per_tok_32L": 1805.6,
+          "unified_sm_mhz_avg": 1110.0
+        },
+        {
+          "M_draft_tokens": 4,
+          "active_attn_kernel": "E35_CUDA_0X6400_INT8_WMMA_2XOCC",
+          "active_linear_kernel": "E29_WMMA_TC_SK2",
+          "clock_adj_speedup_x": 1.7975,
+          "clock_conservative": false,
+          "eager_32L_tok_s": 22.89,
+          "eager_avg_w": 65.5,
+          "eager_layer_ms": 5.46,
+          "eager_mj_per_tok_32L": 2861.04,
+          "eager_sm_mhz_avg": 1065.0,
+          "energy_delta_pct": -49.01,
+          "raw_speedup_x": 2.0,
+          "seq_len": 32768,
+          "unified_32L_tok_s": 45.79,
+          "unified_avg_w": 66.8,
+          "unified_layer_ms": 2.73,
+          "unified_mj_per_tok_32L": 1458.91,
+          "unified_sm_mhz_avg": 1185.0
+        },
+        {
+          "M_draft_tokens": 8,
+          "active_attn_kernel": "E35_CUDA_0X6400_INT8_WMMA_2XOCC",
+          "active_linear_kernel": "E29_WMMA_TC_SK2",
+          "clock_adj_speedup_x": 1.4107,
+          "clock_conservative": true,
+          "eager_32L_tok_s": 39.56,
+          "eager_avg_w": 67.2,
+          "eager_layer_ms": 6.32,
+          "eager_mj_per_tok_32L": 1698.82,
+          "eager_sm_mhz_avg": 1080.0,
+          "energy_delta_pct": -28.27,
+          "raw_speedup_x": 1.4107,
+          "seq_len": 32768,
+          "unified_32L_tok_s": 55.8,
+          "unified_avg_w": 68.0,
+          "unified_layer_ms": 4.48,
+          "unified_mj_per_tok_32L": 1218.56,
+          "unified_sm_mhz_avg": 1080.0
+        },
+        {
+          "M_draft_tokens": 16,
+          "active_attn_kernel": "E35_CUDA_0X6400_INT8_WMMA_2XOCC",
+          "active_linear_kernel": "E29_WMMA_TC_SK2",
+          "clock_adj_speedup_x": 0.9512,
+          "clock_conservative": true,
+          "eager_32L_tok_s": 64.1,
+          "eager_avg_w": 68.5,
+          "eager_layer_ms": 7.8,
+          "eager_mj_per_tok_32L": 1068.6,
+          "eager_sm_mhz_avg": 1050.0,
+          "energy_delta_pct": 6.05,
+          "raw_speedup_x": 0.9512,
+          "seq_len": 32768,
+          "unified_32L_tok_s": 60.98,
+          "unified_avg_w": 69.1,
+          "unified_layer_ms": 8.2,
+          "unified_mj_per_tok_32L": 1133.24,
+          "unified_sm_mhz_avg": 1050.0
+        }
+      ],
+      "hardware": {
+        "compute_capability": [
+          7,
+          5
+        ],
+        "cuda_version": "12.4",
+        "gpu_name": "NVIDIA Tesla T4 (Synthetic Reference)",
+        "torch_version": "2.6.0+cu124",
+        "triton_version": "3.2.0"
+      },
+      "model_config": {
+        "arch": "Llama-3-8B-layer-32K-ctx",
+        "d_ff": 14336,
+        "d_model": 4096,
+        "h_kv": 8,
+        "h_q": 32,
+        "head_dim": 128,
+        "seq_len": 32768
+      },
+      "notes": "Sanitized synthetic SM75 E35 fixture exercising raw-vs-clock-adjusted verification and caveat enforcement.",
+      "nvcc_compile_s": 14.25,
+      "positive_controls": {
+        "cuda_mshared_attn_m16_cos": 0.999284,
+        "cuda_mshared_attn_m16_max_abs_err": 0.00492,
+        "cuda_mshared_attn_m2_cos": 0.999412,
+        "cuda_mshared_attn_m2_max_abs_err": 0.00418
+      },
+      "power_provenance": [
+        {
+          "duration_s": null,
+          "energy_j": null,
+          "includes_wall_overhead": false,
+          "meter_source": "nvml_board",
+          "power_w": 64.0,
+          "provenance_class": "silicon"
+        }
+      ],
+      "receipt_sha256": "fcd0a39521ef71bf8a0f2f5cb8de549a3b66cb799a1e53ac895b277601681b88",
+      "schema_version": "boylenet.silicon.e35.magic_int8_2xocc_32k_ablation.v1",
+      "simulation_only": true,
+      "synthetic": true
+    },
+    {
+      "acceptance_paths_changed": [
+        "tests/test_receipt_validator_and_cards.py"
+      ],
+      "acceptance_tests_sha256": "d40da1a919bdfdbafdc88c3e0f56fb6c2638008256c81a5c694c707b5c75c3c9",
+      "baseline_local_cpu_s": 18.5,
+      "candidate_sha": "39b1c6c4a0d5424e763487019f0f99b8b27999d1",
+      "caveats": [
+        "Synthetic Outrigger fork-and-validate round-trip fixture (synthetic=true) for offline card verification.",
+        "CPU savings estimate uses caller-estimate basis and is not a measured wall-energy reduction."
+      ],
+      "created_at": "2026-12-25T12:05:00Z",
+      "elapsed_s": 1.42,
+      "env_keys": [
+        "HOME",
+        "LC_ALL",
+        "PATH",
+        "PYTHONDONTWRITEBYTECODE",
+        "TMPDIR"
+      ],
+      "estimated_local_cpu_s_saved": 17.32,
+      "external_references": 0,
+      "fork_ref": "refs/heads/feat/outrigger-roundtrip-demo",
+      "inspection": {
+        "base_sha": "ba96ecf3713d5c490a5a11a577835d17eb18c006",
+        "candidate_sha": "39b1c6c4a0d5424e763487019f0f99b8b27999d1",
+        "changed_paths": [
+          "src/boylenet_showcase/validator.py",
+          "src/boylenet_showcase/card_generator.py",
+          "tests/test_receipt_validator_and_cards.py"
+        ],
+        "clean": true,
+        "diff_sha256": "17643f451021111eeb9c9cea13da099157c5ecd5e424bbca8dcab778716ba90f",
+        "tree_content_sha256": "ae292f4c636bee2544330129609b12810c791b6488f48784c25675a5180b25e2",
+        "tree_sha256": "75da7f4a54d17fef9d5f7e4c86e096c80c35a823",
+        "violations": []
+      },
+      "lease_epoch": 1,
+      "notes": "Sanitized synthetic Outrigger receipt asserting zero external references and clean bwrap unshare-net isolation.",
+      "pinned_base_sha": "ba96ecf3713d5c490a5a11a577835d17eb18c006",
+      "reason": "diff inspection clean and all isolated acceptance checks exited 0",
+      "repo": "Boylenet-Labs/showcase-kit",
+      "sandbox": {
+        "mode": "bwrap",
+        "network": "unshare-net"
+      },
+      "savings_basis": "caller-estimate",
+      "schema": "boylenet.outrigger.receipt/1",
+      "seal_sha256": "15766a9dd476c4defef3ff940f22f839d0c5571bafaf2fc76c04cd8787701f71",
+      "source": "local-mirror:Boylenet-Labs/showcase-kit",
+      "synthetic": true,
+      "task_id": "outrigger-roundtrip-demo-01",
+      "tests": [
+        {
+          "argv": [
+            "python3",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "-q"
+          ],
+          "elapsed_s": 0.94,
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 108,
+          "summary": "108 passed in isolated unshare-net bwrap sandbox"
+        },
+        {
+          "argv": [
+            "python3",
+            "-B",
+            "scripts/verify_opsec_gate.py",
+            "--strict",
+            "."
+          ],
+          "elapsed_s": 0.12,
+          "exit_code": 0,
+          "summary": "OPSEC_GATE PASS: 0 findings"
+        }
+      ],
+      "validator_cpu_s": 1.18,
+      "verdict": "PASS"
+    }
+  ],
+  "schema_version": "boylenet.showcase.telemetry_card_bundle.v1",
+  "title": "Boylenet-Labs E35 + Outrigger Verified Telemetry Summary Card",
+  "verifications": [
+    {
+      "caveat_count": 5,
+      "digest_field": "receipt_sha256",
+      "digest_sha256": "fcd0a39521ef71bf8a0f2f5cb8de549a3b66cb799a1e53ac895b277601681b88",
+      "opsec_finding_count": 0,
+      "receipt_id": "silicon-e35-sm75-32k-synthetic-fixture",
+      "schema": "boylenet.silicon.e35.magic_int8_2xocc_32k_ablation.v1",
+      "synthetic": true
+    },
+    {
+      "caveat_count": 1,
+      "digest_field": "seal_sha256",
+      "digest_sha256": "15766a9dd476c4defef3ff940f22f839d0c5571bafaf2fc76c04cd8787701f71",
+      "opsec_finding_count": 0,
+      "receipt_id": "outrigger-roundtrip-demo-01",
+      "schema": "boylenet.outrigger.receipt/1",
+      "synthetic": true
+    }
+  ]
+}
+  </script>
+  <script>
+    (function () {
+      "use strict";
+      const themeBtn = document.getElementById("theme-toggle");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          const root = document.documentElement;
+          const current = root.getAttribute("data-theme");
+          if (current === "dark") {
+            root.setAttribute("data-theme", "light");
+          } else {
+            root.setAttribute("data-theme", "dark");
+          }
+        });
+      }
+
+      document.querySelectorAll("[data-e35-table]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const idx = btn.getAttribute("data-e35-table");
+          const tbl = btn.getAttribute("data-table");
+          document.querySelectorAll('[data-e35-table="' + idx + '"]').forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          const fullEl = document.getElementById("e35-" + idx + "-wrap-full");
+          const attnEl = document.getElementById("e35-" + idx + "-wrap-attn");
+          if (fullEl && attnEl) {
+            fullEl.classList.toggle("hidden", tbl !== "full");
+            attnEl.classList.toggle("hidden", tbl !== "attn");
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-e35-mode]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const idx = btn.getAttribute("data-e35-mode");
+          const mode = btn.getAttribute("data-mode");
+          document.querySelectorAll('[data-e35-mode="' + idx + '"]').forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          const section = document.querySelector('[data-e35-section="' + idx + '"]');
+          if (!section) return;
+          section.querySelectorAll(".col-raw").forEach(function (el) {
+            el.classList.toggle("col-dim", mode === "clk");
+          });
+          section.querySelectorAll(".col-clk").forEach(function (el) {
+            el.classList.toggle("col-dim", mode === "raw");
+          });
+        });
+      });
+
+      document.querySelectorAll("[data-m-filter]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const idx = btn.getAttribute("data-e35-card");
+          const targetM = btn.getAttribute("data-m-filter");
+          document.querySelectorAll('[data-e35-card="' + idx + '"]').forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          document.querySelectorAll('[data-e35-row="' + idx + '"]').forEach(function (row) {
+            const rowM = row.getAttribute("data-m");
+            row.classList.toggle("hidden", targetM !== "all" && rowM !== targetM);
+          });
+        });
+      });
+
+      document.querySelectorAll("[data-out-tab]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const idx = btn.getAttribute("data-out-tab");
+          const panel = btn.getAttribute("data-panel");
+          document.querySelectorAll('[data-out-tab="' + idx + '"]').forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          ["tests", "paths", "sandbox"].forEach(function (name) {
+            const el = document.getElementById("out-" + idx + "-panel-" + name);
+            if (el) el.classList.toggle("hidden", name !== panel);
+          });
+        });
+      });
+
+      const toggleRaw = document.getElementById("toggle-raw-bundle");
+      const rawView = document.getElementById("raw-bundle-view");
+      const bundleScript = document.getElementById("boylenet-telemetry-bundle");
+      if (toggleRaw && rawView && bundleScript) {
+        toggleRaw.addEventListener("click", function () {
+          const showing = !rawView.classList.contains("hidden");
+          if (showing) {
+            rawView.classList.add("hidden");
+            toggleRaw.textContent = "Show Canonical Bundle JSON";
+          } else {
+            const parsed = JSON.parse(bundleScript.textContent || "{}");
+            rawView.textContent = JSON.stringify(parsed, null, 2);
+            rawView.classList.remove("hidden");
+            toggleRaw.textContent = "Hide Canonical Bundle JSON";
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
