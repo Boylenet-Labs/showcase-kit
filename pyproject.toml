@@ -22,6 +22,20 @@ classifiers = [
     "Typing :: Typed",
 ]
 
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+    "mypy>=1.10",
+    "jsonschema>=4.20",
+    "types-jsonschema>=4.20",
+]
+
+[tool.setuptools]
+# Not an importable distribution: disable flat-layout auto-discovery so ".[dev]" installs.
+packages = []
+py-modules = []
+
 [project.urls]
 Homepage = "https://github.com/Boylenet-Labs"
 Repository = "https://github.com/Boylenet-Labs/showcase-kit"

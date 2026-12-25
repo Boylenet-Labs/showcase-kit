@@ -83,6 +83,7 @@ LIVE_GITHUB_REPOS = (
     "Boylenet-Labs/atlas",
     "Boylenet-Labs/grid",
     "Boylenet-Labs/bench",
+    "Boylenet-Labs/boylenet-ecosystem",
     "Boylenet-Labs/triad",
     "Boylenet-Labs/turing",
     "Boylenet-Labs/fabric",
@@ -98,7 +99,6 @@ FORBIDDEN_NONEXISTENT_REPOS = (
     "Boylenet-Labs/boylenet-atlas",
     "Boylenet-Labs/boylenet-grid",
     "Boylenet-Labs/boylenet-bench",
-    "Boylenet-Labs/boylenet-ecosystem",
     "Boylenet-Labs/observatory",
 )
 
@@ -208,7 +208,7 @@ def test_profile_readme_covers_all_projects_and_principles() -> None:
         "| `Boylenet-Labs/atlas` | `boylenet-atlas` |",
         "| `Boylenet-Labs/grid` | `boylenet-grid` |",
         "| `Boylenet-Labs/bench` | `boylenet-bench` |",
-        "| `boylenet-ecosystem` | Forthcoming / planned | MIT |",
+        "| `Boylenet-Labs/boylenet-ecosystem` | `boylenet-ecosystem` |",
         "| `observatory` | Forthcoming / planned | Apache-2.0 |",
         "| `Boylenet-Labs/triad` | Bundle checksum check | "
         "`sha256sum -c benchmarks/receipts/SHA256SUMS` |",
