@@ -1,0 +1,85 @@
+{
+  "acceptance_paths_changed": [
+    "tests/test_receipt_validator_and_cards.py"
+  ],
+  "acceptance_tests_sha256": "d40da1a919bdfdbafdc88c3e0f56fb6c2638008256c81a5c694c707b5c75c3c9",
+  "baseline_local_cpu_s": 18.5,
+  "candidate_sha": "39b1c6c4a0d5424e763487019f0f99b8b27999d1",
+  "caveats": [
+    "Synthetic Outrigger fork-and-validate round-trip fixture (synthetic=true) for offline card verification.",
+    "CPU savings estimate uses caller-estimate basis and is not a measured wall-energy reduction."
+  ],
+  "created_at": "2026-12-25T12:05:00Z",
+  "elapsed_s": 1.42,
+  "env_keys": [
+    "HOME",
+    "LC_ALL",
+    "PATH",
+    "PYTHONDONTWRITEBYTECODE",
+    "TMPDIR"
+  ],
+  "estimated_local_cpu_s_saved": 17.32,
+  "external_references": 0,
+  "fork_ref": "refs/heads/feat/outrigger-roundtrip-demo",
+  "inspection": {
+    "base_sha": "ba96ecf3713d5c490a5a11a577835d17eb18c006",
+    "candidate_sha": "39b1c6c4a0d5424e763487019f0f99b8b27999d1",
+    "changed_paths": [
+      "src/boylenet_showcase/validator.py",
+      "src/boylenet_showcase/card_generator.py",
+      "tests/test_receipt_validator_and_cards.py"
+    ],
+    "clean": true,
+    "diff_sha256": "17643f451021111eeb9c9cea13da099157c5ecd5e424bbca8dcab778716ba90f",
+    "tree_content_sha256": "ae292f4c636bee2544330129609b12810c791b6488f48784c25675a5180b25e2",
+    "tree_sha256": "75da7f4a54d17fef9d5f7e4c86e096c80c35a823",
+    "violations": []
+  },
+  "lease_epoch": 1,
+  "notes": "Sanitized synthetic Outrigger receipt asserting zero external references and clean bwrap unshare-net isolation.",
+  "pinned_base_sha": "ba96ecf3713d5c490a5a11a577835d17eb18c006",
+  "reason": "diff inspection clean and all isolated acceptance checks exited 0",
+  "repo": "Boylenet-Labs/showcase-kit",
+  "sandbox": {
+    "mode": "bwrap",
+    "network": "unshare-net"
+  },
+  "savings_basis": "caller-estimate",
+  "schema": "boylenet.outrigger.receipt/1",
+  "seal_sha256": "15766a9dd476c4defef3ff940f22f839d0c5571bafaf2fc76c04cd8787701f71",
+  "source": "local-mirror:Boylenet-Labs/showcase-kit",
+  "synthetic": true,
+  "task_id": "outrigger-roundtrip-demo-01",
+  "tests": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "-q"
+      ],
+      "elapsed_s": 0.94,
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 108,
+      "summary": "108 passed in isolated unshare-net bwrap sandbox"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/verify_opsec_gate.py",
+        "--strict",
+        "."
+      ],
+      "elapsed_s": 0.12,
+      "exit_code": 0,
+      "summary": "OPSEC_GATE PASS: 0 findings"
+    }
+  ],
+  "validator_cpu_s": 1.18,
+  "verdict": "PASS"
+}

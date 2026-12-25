@@ -1,0 +1,212 @@
+{
+  "attn_only_ablation": [
+    {
+      "M_draft_tokens": 1,
+      "attn_kernel": "E17_SPLITK_SIMT_M1",
+      "clock_adj_speedup_x": 5.3529,
+      "eff_kv_bw_gb_s": 198.4,
+      "ours_int8kv_ms": 0.34,
+      "ours_sm_mhz": 1110.0,
+      "raw_speedup_x": 5.3529,
+      "sdpa_fp16_ms": 1.82,
+      "sdpa_sm_mhz": 1110.0
+    },
+    {
+      "M_draft_tokens": 2,
+      "attn_kernel": "E35_CUDA_0X6400_INT8_WMMA_2XOCC",
+      "clock_adj_speedup_x": 3.129,
+      "eff_kv_bw_gb_s": 108.6,
+      "ours_int8kv_ms": 0.62,
+      "ours_sm_mhz": 1125.0,
+      "raw_speedup_x": 3.129,
+      "sdpa_fp16_ms": 1.94,
+      "sdpa_sm_mhz": 1125.0
+    },
+    {
+      "M_draft_tokens": 4,
+      "attn_kernel": "E35_CUDA_0X6400_INT8_WMMA_2XOCC",
+      "clock_adj_speedup_x": 1.7778,
+      "eff_kv_bw_gb_s": 61.9,
+      "ours_int8kv_ms": 1.09,
+      "ours_sm_mhz": 1215.0,
+      "raw_speedup_x": 2.0,
+      "sdpa_fp16_ms": 2.18,
+      "sdpa_sm_mhz": 1080.0
+    },
+    {
+      "M_draft_tokens": 8,
+      "attn_kernel": "E35_CUDA_0X6400_INT8_WMMA_2XOCC",
+      "clock_adj_speedup_x": 1.1092,
+      "eff_kv_bw_gb_s": 56.7,
+      "ours_int8kv_ms": 2.38,
+      "ours_sm_mhz": 1095.0,
+      "raw_speedup_x": 1.1092,
+      "sdpa_fp16_ms": 2.64,
+      "sdpa_sm_mhz": 1095.0
+    },
+    {
+      "M_draft_tokens": 16,
+      "attn_kernel": "E35_CUDA_0X6400_INT8_WMMA_2XOCC",
+      "clock_adj_speedup_x": 0.8883,
+      "eff_kv_bw_gb_s": 70.1,
+      "ours_int8kv_ms": 3.85,
+      "ours_sm_mhz": 1065.0,
+      "raw_speedup_x": 0.8883,
+      "sdpa_fp16_ms": 3.42,
+      "sdpa_sm_mhz": 1065.0
+    }
+  ],
+  "caveats": [
+    "Synthetic fixture (synthetic=true, simulation_only=true) for offline schema and card verification; not measured silicon telemetry.",
+    "SM boost clock divergence at M=4 (+120 MHz unified vs eager) inflates raw speedup; clock-adjusted speedup is the conservative primary metric.",
+    "NVML board wattage reports silicon board power only (includes_wall_overhead=false) and excludes AC/PSU wall losses.",
+    "32L throughput and mJ/tok figures are single-layer projections extrapolated to 32 transformer layers.",
+    "M=16 exhibits a clock-adjusted slowdown (< 1.0x regression) relative to eager FP16 baseline and is retained without omission."
+  ],
+  "executed_utc": "2026-12-25T12:00:00Z",
+  "experiment_id": "silicon-e35-sm75-32k-synthetic-fixture",
+  "fleet_watt_credit_w": 0.0,
+  "full_layer_results": [
+    {
+      "M_draft_tokens": 1,
+      "active_attn_kernel": "E17_SPLITK_SIMT_M1",
+      "active_linear_kernel": "E28_LDG128_SIMT",
+      "clock_adj_speedup_x": 4.0,
+      "clock_conservative": true,
+      "eager_32L_tok_s": 6.76,
+      "eager_avg_w": 62.4,
+      "eager_layer_ms": 4.62,
+      "eager_mj_per_tok_32L": 9225.22,
+      "eager_sm_mhz_avg": 1110.0,
+      "energy_delta_pct": -76.68,
+      "raw_speedup_x": 4.0,
+      "seq_len": 32768,
+      "unified_32L_tok_s": 27.06,
+      "unified_avg_w": 58.2,
+      "unified_layer_ms": 1.155,
+      "unified_mj_per_tok_32L": 2151.07,
+      "unified_sm_mhz_avg": 1110.0
+    },
+    {
+      "M_draft_tokens": 2,
+      "active_attn_kernel": "E35_CUDA_0X6400_INT8_WMMA_2XOCC",
+      "active_linear_kernel": "E29_WMMA_TC_SK2",
+      "clock_adj_speedup_x": 2.6703,
+      "clock_conservative": true,
+      "eager_32L_tok_s": 12.65,
+      "eager_avg_w": 64.1,
+      "eager_layer_ms": 4.94,
+      "eager_mj_per_tok_32L": 5066.46,
+      "eager_sm_mhz_avg": 1110.0,
+      "energy_delta_pct": -64.36,
+      "raw_speedup_x": 2.6703,
+      "seq_len": 32768,
+      "unified_32L_tok_s": 33.78,
+      "unified_avg_w": 61.0,
+      "unified_layer_ms": 1.85,
+      "unified_mj_per_tok_32L": 1805.6,
+      "unified_sm_mhz_avg": 1110.0
+    },
+    {
+      "M_draft_tokens": 4,
+      "active_attn_kernel": "E35_CUDA_0X6400_INT8_WMMA_2XOCC",
+      "active_linear_kernel": "E29_WMMA_TC_SK2",
+      "clock_adj_speedup_x": 1.7975,
+      "clock_conservative": false,
+      "eager_32L_tok_s": 22.89,
+      "eager_avg_w": 65.5,
+      "eager_layer_ms": 5.46,
+      "eager_mj_per_tok_32L": 2861.04,
+      "eager_sm_mhz_avg": 1065.0,
+      "energy_delta_pct": -49.01,
+      "raw_speedup_x": 2.0,
+      "seq_len": 32768,
+      "unified_32L_tok_s": 45.79,
+      "unified_avg_w": 66.8,
+      "unified_layer_ms": 2.73,
+      "unified_mj_per_tok_32L": 1458.91,
+      "unified_sm_mhz_avg": 1185.0
+    },
+    {
+      "M_draft_tokens": 8,
+      "active_attn_kernel": "E35_CUDA_0X6400_INT8_WMMA_2XOCC",
+      "active_linear_kernel": "E29_WMMA_TC_SK2",
+      "clock_adj_speedup_x": 1.4107,
+      "clock_conservative": true,
+      "eager_32L_tok_s": 39.56,
+      "eager_avg_w": 67.2,
+      "eager_layer_ms": 6.32,
+      "eager_mj_per_tok_32L": 1698.82,
+      "eager_sm_mhz_avg": 1080.0,
+      "energy_delta_pct": -28.27,
+      "raw_speedup_x": 1.4107,
+      "seq_len": 32768,
+      "unified_32L_tok_s": 55.8,
+      "unified_avg_w": 68.0,
+      "unified_layer_ms": 4.48,
+      "unified_mj_per_tok_32L": 1218.56,
+      "unified_sm_mhz_avg": 1080.0
+    },
+    {
+      "M_draft_tokens": 16,
+      "active_attn_kernel": "E35_CUDA_0X6400_INT8_WMMA_2XOCC",
+      "active_linear_kernel": "E29_WMMA_TC_SK2",
+      "clock_adj_speedup_x": 0.9512,
+      "clock_conservative": true,
+      "eager_32L_tok_s": 64.1,
+      "eager_avg_w": 68.5,
+      "eager_layer_ms": 7.8,
+      "eager_mj_per_tok_32L": 1068.6,
+      "eager_sm_mhz_avg": 1050.0,
+      "energy_delta_pct": 6.05,
+      "raw_speedup_x": 0.9512,
+      "seq_len": 32768,
+      "unified_32L_tok_s": 60.98,
+      "unified_avg_w": 69.1,
+      "unified_layer_ms": 8.2,
+      "unified_mj_per_tok_32L": 1133.24,
+      "unified_sm_mhz_avg": 1050.0
+    }
+  ],
+  "hardware": {
+    "compute_capability": [
+      7,
+      5
+    ],
+    "cuda_version": "12.4",
+    "gpu_name": "NVIDIA Tesla T4 (Synthetic Reference)",
+    "torch_version": "2.6.0+cu124",
+    "triton_version": "3.2.0"
+  },
+  "model_config": {
+    "arch": "Llama-3-8B-layer-32K-ctx",
+    "d_ff": 14336,
+    "d_model": 4096,
+    "h_kv": 8,
+    "h_q": 32,
+    "head_dim": 128,
+    "seq_len": 32768
+  },
+  "notes": "Sanitized synthetic SM75 E35 fixture exercising raw-vs-clock-adjusted verification and caveat enforcement.",
+  "nvcc_compile_s": 14.25,
+  "positive_controls": {
+    "cuda_mshared_attn_m16_cos": 0.999284,
+    "cuda_mshared_attn_m16_max_abs_err": 0.00492,
+    "cuda_mshared_attn_m2_cos": 0.999412,
+    "cuda_mshared_attn_m2_max_abs_err": 0.00418
+  },
+  "power_provenance": [
+    {
+      "duration_s": null,
+      "energy_j": null,
+      "includes_wall_overhead": false,
+      "meter_source": "nvml_board",
+      "power_w": 64.0,
+      "provenance_class": "silicon"
+    }
+  ],
+  "receipt_sha256": "fcd0a39521ef71bf8a0f2f5cb8de549a3b66cb799a1e53ac895b277601681b88",
+  "schema_version": "boylenet.silicon.e35.magic_int8_2xocc_32k_ablation.v1",
+  "simulation_only": true,
+  "synthetic": true
+}

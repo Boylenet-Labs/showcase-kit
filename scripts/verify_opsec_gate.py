@@ -762,7 +762,7 @@ def main(argv: list[str] | None = None) -> int:
             "finding_count": len(findings),
             "findings": [asdict(f) for f in findings],
         }
-        print(json.dumps(payload, indent=2, sort_keys=True))
+        print(json.dumps(payload, indent=2, sort_keys=True, allow_nan=False))
     else:
         print(f"OPSEC_GATE {status}: scanned={files_scanned} findings={len(findings)}")
         for finding in findings:
